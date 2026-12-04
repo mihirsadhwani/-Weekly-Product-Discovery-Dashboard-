@@ -1,140 +1,72 @@
 {
-  "date": "2026-12-03T01:35:43Z",
+  "date": "2026-12-04T04:10:31Z",
   "total_products": 40,
   "products": [
     {
       "name": "Apple iPhone 17 (Black, 256 GB)",
-      "price": 89100,
+      "price": 92100,
       "category": "Electronics",
       "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/2/p/o/-original-imahqvad9pbyujab.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/apple-iphone-17-black-256-gb/p/itmc61b40459dd98?pid=MOBHQV9YCUG4ZQZK&lid=LSTMOBHQV9YCUG4ZQZKUTWGGY&marketplace=FLIPKART&store=tyy%2F4io&spotlightTagId=default_BestsellerId_tyy%2F4io&srno=b_1_1&otracker=browse&fm=organic&iid=753221eb-2945-497f-beb7-47752e921805.MOBHQV9YCUG4ZQZK.SEARCH&ppt=None&ppn=None&ssid=o5z6kcl4cw0000001796261498236&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:41.293184",
+      "flipkart_url": "https://www.flipkart.com/apple-iphone-17-black-256-gb/p/itmc61b40459dd98?pid=MOBHQV9YCUG4ZQZK&lid=LSTMOBHQV9YCUG4ZQZKUTWGGY&marketplace=FLIPKART&store=tyy%2F4io&spotlightTagId=default_BestsellerId_tyy%2F4io&srno=b_1_1&otracker=browse&fm=organic&iid=b8f0557d-01e8-452b-94ae-fece20e79f0b.MOBHQV9YCUG4ZQZK.SEARCH&ppt=None&ppn=None&ssid=69cq4mzt400000001796357099433&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:04:59.873448",
       "quick_analysis": {
-        "quick_score": 92,
+        "quick_score": 90,
         "top_pros": [
-          "Premium build quality",
-          "Exceptional camera performance"
+          "Latest Apple flagship",
+          "Premium build quality"
         ],
-        "top_con": "High price tag",
+        "top_con": "Very high price point",
         "quick_verdict": "Worth checking"
       }
     },
     {
       "name": "Samsung Galaxy F70e 5G (Spotlight Blue, 128 GB)",
-      "price": 20499,
+      "price": 17999,
       "category": "Electronics",
       "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/o/q/o/-resized-original-imahqmeqyq7qzsfy.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itmfe8b93b7695f6?pid=MOBHQGZQYHNBZHNW&lid=LSTMOBHQGZQYHNBZHNWQVISZG&marketplace=FLIPKART&store=tyy%2F4io&spotlightTagId=default_BestsellerId_tyy%2F4io&srno=b_1_2&otracker=browse&fm=organic&iid=753221eb-2945-497f-beb7-47752e921805.MOBHQGZQYHNBZHNW.SEARCH&ppt=None&ppn=None&ssid=o5z6kcl4cw0000001796261498236&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:41.293394",
+      "flipkart_url": "https://www.flipkart.com/samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itmfe8b93b7695f6?pid=MOBHQGZQYHNBZHNW&lid=LSTMOBHQGZQYHNBZHNWQVISZG&marketplace=FLIPKART&store=tyy%2F4io&spotlightTagId=default_BestsellerId_tyy%2F4io&srno=b_1_2&otracker=browse&fm=organic&iid=b8f0557d-01e8-452b-94ae-fece20e79f0b.MOBHQGZQYHNBZHNW.SEARCH&ppt=None&ppn=None&ssid=69cq4mzt400000001796357099433&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:04:59.873551",
       "quick_analysis": {
         "quick_score": 75,
         "top_pros": [
-          "Reliable brand support",
-          "5G connectivity included"
+          "5G connectivity included",
+          "Reliable brand ecosystem"
         ],
-        "top_con": "Low base RAM",
+        "top_con": "Low base RAM configuration",
         "quick_verdict": "Worth checking"
       }
     },
     {
       "name": "Mivi One 5G (Burgundy, 128 GB)",
-      "price": 15499,
+      "price": 14999,
       "category": "Electronics",
       "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/w/f/o/-original-imahrgb9p4nnnhhp.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/mivi-one-5g-burgundy-128-gb/p/itmf3acec783389c?pid=MOBHR3ZPEU2KNXSH&lid=LSTMOBHR3ZPEU2KNXSHB0YSJV&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_3&otracker=browse&fm=organic&iid=753221eb-2945-497f-beb7-47752e921805.MOBHR3ZPEU2KNXSH.SEARCH&ppt=None&ppn=None&ssid=o5z6kcl4cw0000001796261498236&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:41.293565",
+      "flipkart_url": "https://www.flipkart.com/mivi-one-5g-burgundy-128-gb/p/itmf3acec783389c?pid=MOBHR3ZPEU2KNXSH&lid=LSTMOBHR3ZPEU2KNXSHB0YSJV&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_3&otracker=browse&fm=organic&iid=b8f0557d-01e8-452b-94ae-fece20e79f0b.MOBHR3ZPEU2KNXSH.SEARCH&ppt=None&ppn=None&ssid=69cq4mzt400000001796357099433&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:04:59.873634",
       "quick_analysis": {
         "quick_score": 70,
         "top_pros": [
-          "Attractive discount pricing",
-          "Solid storage capacity"
+          "Affordable 5G phone",
+          "Good discount offered"
         ],
-        "top_con": "Inconsistent stock availability",
+        "top_con": "Some variants out of stock",
         "quick_verdict": "Wait for more data"
       }
     },
     {
-      "name": "Jmax MINI GO-C",
-      "price": 899,
+      "name": "HMD Rise 4G (Indigo Silver, 64 GB)",
+      "price": 10999,
       "category": "Electronics",
-      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/o/2/p/mini-go-c-mini-go-c-jmax-original-imahryvhwvzpdhgx.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/jmax-mini-go-c/p/itm328a8c81d6eaf?pid=MOBHPYFWWXAFHJH5&lid=LSTMOBHPYFWWXAFHJH5K1MSDK&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_4&otracker=browse&fm=organic&iid=753221eb-2945-497f-beb7-47752e921805.MOBHPYFWWXAFHJH5.SEARCH&ppt=None&ppn=None&ssid=o5z6kcl4cw0000001796261498236&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:41.293733",
+      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/j/p/o/-original-imahtmdyhrnxagnm.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/hmd-rise-4g-indigo-silver-64-gb/p/itm8a5d87820518c?pid=MOBHST5JGGDTCETF&lid=LSTMOBHST5JGGDTCETFYCQ1XP&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_4&otracker=browse&fm=organic&iid=b8f0557d-01e8-452b-94ae-fece20e79f0b.MOBHST5JGGDTCETF.SEARCH&ppt=None&ppn=None&ssid=69cq4mzt400000001796357099433&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:04:59.873720",
       "quick_analysis": {
-        "quick_score": 50,
+        "quick_score": 65,
         "top_pros": [
-          "Very cheap price",
-          "Compact mini size"
+          "Budget friendly price",
+          "Decent 4G performance"
         ],
-        "top_con": "Extremely basic features",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "MTR M16 plus",
-      "price": 6950,
-      "category": "Electronics",
-      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/q/4/y/m16-m16-mtr-original-imahswpnhfyvnfhh.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/mtr-m16-plus/p/itm54ca1c953d85f?pid=MOBHSWPNND9KGDND&lid=LSTMOBHSWPNND9KGDNDAGMO5S&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_5&otracker=browse&fm=organic&iid=753221eb-2945-497f-beb7-47752e921805.MOBHSWPNND9KGDND.SEARCH&ppt=None&ppn=None&ssid=o5z6kcl4cw0000001796261498236&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:41.293910",
-      "quick_analysis": {
-        "quick_score": 55,
-        "top_pros": [
-          "Affordable budget option",
-          "Easy EMI options"
-        ],
-        "top_con": "Unknown brand reliability",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "LAVA Virat V1 Pro 5G (Spiti Frost, 128 GB)",
-      "price": 14999,
-      "category": "Electronics",
-      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/g/u/z/-resized-original-imahqgznub8p5grf.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itm1a8312d187a80?pid=MOBHQDFAGHJJMSJG&lid=LSTMOBHQDFAGHJJMSJGL6JEBP&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_6&otracker=browse&fm=organic&iid=753221eb-2945-497f-beb7-47752e921805.MOBHQDFAGHJJMSJG.SEARCH&ppt=None&ppn=None&ssid=o5z6kcl4cw0000001796261498236&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:41.294081",
-      "quick_analysis": {
-        "quick_score": 72,
-        "top_pros": [
-          "Good discount offered",
-          "Decent 6GB RAM"
-        ],
-        "top_con": "Additional fees apply",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "HMD Vibe2 Pro 5G (Aqua Green, 128 GB)",
-      "price": 16999,
-      "category": "Electronics",
-      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/b/b/m/-original-imahrme5gqrntdzv.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/hmd-vibe2-pro-5g-aqua-green-128-gb/p/itmd425c7e495e6d?pid=MOBHQZZ85MVV5GMX&lid=LSTMOBHQZZ85MVV5GMXKFFOT7&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_7&otracker=browse&fm=organic&iid=753221eb-2945-497f-beb7-47752e921805.MOBHQZZ85MVV5GMX.SEARCH&ppt=None&ppn=None&ssid=o5z6kcl4cw0000001796261498236&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:41.294254",
-      "quick_analysis": {
-        "quick_score": 74,
-        "top_pros": [
-          "Massive price drop",
-          "Good RAM variants"
-        ],
-        "top_con": "Average brand reputation",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "G'Five G9-C",
-      "price": 1290,
-      "category": "Electronics",
-      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/2/g/r/g9-c-g9-c-g-five-original-imahr4cmbbkxfygh.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/g-five-g9-c/p/itm416706e443008?pid=MOBHR4CNTEDUHYFM&lid=LSTMOBHR4CNTEDUHYFMPNNRXB&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_8&otracker=browse&fm=organic&iid=753221eb-2945-497f-beb7-47752e921805.MOBHR4CNTEDUHYFM.SEARCH&ppt=None&ppn=None&ssid=o5z6kcl4cw0000001796261498236&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:41.294422",
-      "quick_analysis": {
-        "quick_score": 45,
-        "top_pros": [
-          "Low entry cost",
-          "Simple banking offers"
-        ],
-        "top_con": "Very limited functionality",
+        "top_con": "Limited storage capacity",
         "quick_verdict": "Wait for more data"
       }
     },
@@ -143,543 +75,611 @@
       "price": 1889,
       "category": "Electronics",
       "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/s/f/g/i7-4g-keypad-mobile-phone-support-facebook-youtube-i7-i-kall-original-imaht5nexhgpczsr.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/kall-i7-pro-4g-keypad-mobile-2-4-inch-display-facebook-youtube-support/p/itm6cfd75620f5c2?pid=MOBHRFRWAJS4YQEN&lid=LSTMOBHRFRWAJS4YQENHZLDFB&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_9&otracker=browse&fm=organic&iid=753221eb-2945-497f-beb7-47752e921805.MOBHRFRWAJS4YQEN.SEARCH&ppt=None&ppn=None&ssid=o5z6kcl4cw0000001796261498236&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:41.294592",
+      "flipkart_url": "https://www.flipkart.com/kall-i7-pro-4g-keypad-mobile-2-4-inch-display-facebook-youtube-support/p/itm6cfd75620f5c2?pid=MOBHRFRWAJS4YQEN&lid=LSTMOBHRFRWAJS4YQENHZLDFB&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_5&otracker=browse&fm=organic&iid=b8f0557d-01e8-452b-94ae-fece20e79f0b.MOBHRFRWAJS4YQEN.SEARCH&ppt=None&ppn=None&ssid=69cq4mzt400000001796357099433&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:04:59.873838",
       "quick_analysis": {
-        "quick_score": 52,
+        "quick_score": 55,
         "top_pros": [
-          "Supports 4G network",
-          "Built-in social apps"
+          "Keypad form factor",
+          "Social media apps support"
         ],
-        "top_con": "Small display size",
+        "top_con": "Very basic feature phone",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "LAVA Virat V1 Pro 5G (Spiti Frost, 128 GB)",
+      "price": 14999,
+      "category": "Electronics",
+      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/g/u/z/-resized-original-imahqgznub8p5grf.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itm1a8312d187a80?pid=MOBHQDFAGHJJMSJG&lid=LSTMOBHQDFAGHJJMSJGL6JEBP&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_6&otracker=browse&fm=organic&iid=b8f0557d-01e8-452b-94ae-fece20e79f0b.MOBHQDFAGHJJMSJG.SEARCH&ppt=None&ppn=None&ssid=69cq4mzt400000001796357099433&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:04:59.873917",
+      "quick_analysis": {
+        "quick_score": 72,
+        "top_pros": [
+          "Indian domestic brand",
+          "Solid mid-range specs"
+        ],
+        "top_con": "Unproven long-term reliability",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "G'Five K115Pro",
+      "price": 799,
+      "category": "Electronics",
+      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/g/e/v/k115pro-k115pro-g-five-original-imahsnsx3b9yzkgk.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/g-five-k115pro/p/itmb2f54c5a64fb0?pid=MOBHSNSX8M72SERZ&lid=LSTMOBHSNSX8M72SERZPFQF18&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_7&otracker=browse&fm=organic&iid=b8f0557d-01e8-452b-94ae-fece20e79f0b.MOBHSNSX8M72SERZ.SEARCH&ppt=None&ppn=None&ssid=69cq4mzt400000001796357099433&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:04:59.873994",
+      "quick_analysis": {
+        "quick_score": 50,
+        "top_pros": [
+          "Extremely low price",
+          "Simple basic utility"
+        ],
+        "top_con": "Very limited features",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "MTR M16 plus",
+      "price": 6950,
+      "category": "Electronics",
+      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/q/4/y/m16-m16-mtr-original-imahswpnhfyvnfhh.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/mtr-m16-plus/p/itm54ca1c953d85f?pid=MOBHSWPNND9KGDND&lid=LSTMOBHSWPNND9KGDNDAGMO5S&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_8&otracker=browse&fm=organic&iid=b8f0557d-01e8-452b-94ae-fece20e79f0b.MOBHSWPNND9KGDND.SEARCH&ppt=None&ppn=None&ssid=69cq4mzt400000001796357099433&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:04:59.874066",
+      "quick_analysis": {
+        "quick_score": 58,
+        "top_pros": [
+          "Affordable entry level",
+          "Bank offers available"
+        ],
+        "top_con": "Unknown brand reliability",
         "quick_verdict": "Wait for more data"
       }
     },
     {
       "name": "Ai+ Pulse 2 FE (Blue, 64 GB)",
-      "price": 10999,
+      "price": 8999,
       "category": "Electronics",
       "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/q/3/p/-original-imahrnf5gazs8wye.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/ai-pulse-2-fe-blue-64-gb/p/itm53496a1ee974d?pid=MOBHQZVX9JGVG3XF&lid=LSTMOBHQZVX9JGVG3XFDPT9GC&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_10&otracker=browse&fm=organic&iid=753221eb-2945-497f-beb7-47752e921805.MOBHQZVX9JGVG3XF.SEARCH&ppt=None&ppn=None&ssid=o5z6kcl4cw0000001796261498236&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:41.294756",
-      "quick_analysis": {
-        "quick_score": 68,
-        "top_pros": [
-          "Decent exchange discount",
-          "Competitive budget price"
-        ],
-        "top_con": "Low internal storage",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "Women Pyjama",
-      "price": 398,
-      "category": "Fashion",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/trouser/m/2/a/36-ut-1cls-26kta0326c-himalayan-wmn-dockstreet-original-imahru4jnf2vvrxr.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/progeny-women-pyjama/p/itm53c2c2005d0ec?pid=PYJHTJCJRGRD7HHQ&lid=LSTPYJHTJCJRGRD7HHQOHTOPH&marketplace=FLIPKART&store=clo&srno=b_1_1&otracker=browse&fm=organic&iid=65888e2b-f879-42f1-ba66-805f65c9d29d.PYJHTJCJRGRD7HHQ.SEARCH&ppt=None&ppn=None&ssid=5nnn6too8g0000001796261504430&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:45.142649",
-      "quick_analysis": {
-        "quick_score": 72,
-        "top_pros": [
-          "Multiple size options",
-          "Comfortable sleepwear fit"
-        ],
-        "top_con": "Limited brand details",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Baby Boys & Baby Girls Casual Shirt Shorts",
-      "price": 322,
-      "category": "Fashion",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/kids-apparel-combo/q/n/h/12-18-months-26-11-b-flip-r-o-l-e-x-kivra-original-imahtnfhx2cgdybg.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/kivra-baby-boys-girls-casual-shirt-shorts/p/itma9e5865bdfe99?pid=KPBHTNFHFNK2MPQV&lid=LSTKPBHTNFHFNK2MPQVHMCUWQ&marketplace=FLIPKART&store=clo&srno=b_1_2&otracker=browse&fm=organic&iid=65888e2b-f879-42f1-ba66-805f65c9d29d.KPBHTNFHFNK2MPQV.SEARCH&ppt=None&ppn=None&ssid=5nnn6too8g0000001796261504430&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:45.142892",
-      "quick_analysis": {
-        "quick_score": 75,
-        "top_pros": [
-          "Cute kids combo",
-          "Wide age range"
-        ],
-        "top_con": "Fabric quality unknown",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Women Shirt & Pyjama set Beige Floral Print",
-      "price": 499,
-      "category": "Fashion",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/night-suit/a/s/j/l-black-flower-miren-original-imahth6k4ngmnq7f.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/marziyaa-women-floral-print-beige-shirt-pyjama-set/p/itm18dbf9aee73c0?pid=NSTHTNGXEPFTHW2U&lid=LSTNSTHTNGXEPFTHW2UNIV3YW&marketplace=FLIPKART&store=clo&srno=b_1_3&otracker=browse&fm=organic&iid=65888e2b-f879-42f1-ba66-805f65c9d29d.NSTHTNGXEPFTHW2U.SEARCH&ppt=None&ppn=None&ssid=5nnn6too8g0000001796261504430&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:45.143094",
-      "quick_analysis": {
-        "quick_score": 70,
-        "top_pros": [
-          "Beige floral print",
-          "Relaxed night suit"
-        ],
-        "top_con": "Missing size chart",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "Girls Lehenga Choli Ethnic Wear Embroidered Lehenga, Ch...",
-      "price": 798,
-      "category": "Fashion",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/kids-lehenga-choli/g/y/5/8-9-years-website-nilanshiexport-original-imahnkrgeth2bmf4.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/nilnsh-trending-girls-lehenga-choli-ethnic-wear-embroidered-lehenga-dupatta-set/p/itmf9b0c7c1cfbbe?pid=KLCHTNGBR2S7CGUG&lid=LSTKLCHTNGBR2S7CGUGSFLPO3&marketplace=FLIPKART&store=clo&srno=b_1_4&otracker=browse&fm=organic&iid=65888e2b-f879-42f1-ba66-805f65c9d29d.KLCHTNGBR2S7CGUG.SEARCH&ppt=None&ppn=None&ssid=5nnn6too8g0000001796261504430&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:45.143292",
-      "quick_analysis": {
-        "quick_score": 68,
-        "top_pros": [
-          "Traditional ethnic wear",
-          "Embroidered choli set"
-        ],
-        "top_con": "Limited size availability",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "Embellished Bollywood Georgette Saree",
-      "price": 389,
-      "category": "Fashion",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/sari/p/x/b/free-p-man-390-zegoom-unstitched-original-imahtfmx6syhnyht.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/zegoom-embellished-bollywood-georgette-saree/p/itmaf0901e6747cc?pid=SARHTFNC8HMZYXYG&lid=LSTSARHTFNC8HMZYXYGU4K6UA&marketplace=FLIPKART&store=clo&srno=b_1_5&otracker=browse&fm=organic&iid=65888e2b-f879-42f1-ba66-805f65c9d29d.SARHTFNC8HMZYXYG.SEARCH&ppt=None&ppn=None&ssid=5nnn6too8g0000001796261504430&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:45.143497",
-      "quick_analysis": {
-        "quick_score": 78,
-        "top_pros": [
-          "Affordable pricing",
-          "Attractive georgette fabric"
-        ],
-        "top_con": "Unclear return policy",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Pack of 2 Women Thong Grey, Beige Panty",
-      "price": 197,
-      "category": "Fashion",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/panty/d/4/h/l-2-aa1-thp2-com-xl-d-gry-skin-crowfitt-original-imahrgu7rhxhrr6y.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/houseofpatodi-women-thong-grey-beige-panty/p/itm147e7198d250a?pid=PANHTNJCC7888FGX&lid=LSTPANHTNJCC7888FGX9VIUFZ&marketplace=FLIPKART&store=clo&srno=b_1_6&otracker=browse&fm=organic&iid=65888e2b-f879-42f1-ba66-805f65c9d29d.PANHTNJCC7888FGX.SEARCH&ppt=None&ppn=None&ssid=5nnn6too8g0000001796261504430&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:45.143679",
-      "quick_analysis": {
-        "quick_score": 80,
-        "top_pros": [
-          "Value pack of 2",
-          "Multiple sizes available"
-        ],
-        "top_con": "Final sale innerwear",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Bra & Panty Set Floral Print Green, Grey, Pink Lingerie...",
-      "price": 389,
-      "category": "Fashion",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lingerie-set/n/4/7/34b-3pcslily40-umaka-original-imahtnmucvvg4n3h.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/umaka-lingerie-set/p/itm1f0af2f52a29b?pid=LINHTNMU3W4KFD6U&lid=LSTLINHTNMU3W4KFD6UUSBPJB&marketplace=FLIPKART&store=clo&srno=b_1_7&otracker=browse&fm=organic&iid=65888e2b-f879-42f1-ba66-805f65c9d29d.LINHTNMU3W4KFD6U.SEARCH&ppt=None&ppn=None&ssid=5nnn6too8g0000001796261504430&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:45.143918",
-      "quick_analysis": {
-        "quick_score": 73,
-        "top_pros": [
-          "Matching lingerie set",
-          "Multiple cup sizes"
-        ],
-        "top_con": "Exact material unspecified",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Shirt Pant Co-ords Set",
-      "price": 499,
-      "category": "Fashion",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/track-suit/w/l/n/m-code-41-karmyog-original-imahrd6s4yeag2tz.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/impression-fab-shirt-pant-co-ords-set/p/itmd0c3edf9b6872?pid=AZTHTNGZRD9CHQVH&lid=LSTAZTHTNGZRD9CHQVHOPLNHJ&marketplace=FLIPKART&store=clo&srno=b_1_8&otracker=browse&fm=organic&iid=65888e2b-f879-42f1-ba66-805f65c9d29d.AZTHTNGZRD9CHQVH.SEARCH&ppt=None&ppn=None&ssid=5nnn6too8g0000001796261504430&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:45.144123",
-      "quick_analysis": {
-        "quick_score": 65,
-        "top_pros": [
-          "Trendy co-ords set",
-          "Fast delivery option"
-        ],
-        "top_con": "Location not set",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "Printed Daily Wear Georgette Saree",
-      "price": 376,
-      "category": "Fashion",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/sari/v/o/z/free-cherry-pink-teliraj-fashion-unstitched-original-imahszyrhe8fszmy.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/teliraj-fashion-printed-daily-wear-georgette-saree/p/itmeffb87ef19201?pid=SARHSZYRDSAZGNXZ&lid=LSTSARHSZYRDSAZGNXZV2EGPH&marketplace=FLIPKART&store=clo&srno=b_1_9&otracker=browse&fm=organic&iid=65888e2b-f879-42f1-ba66-805f65c9d29d.SARHSZYRDSAZGNXZ.SEARCH&ppt=None&ppn=None&ssid=5nnn6too8g0000001796261504430&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:45.144320",
-      "quick_analysis": {
-        "quick_score": 77,
-        "top_pros": [
-          "Daily wear friendly",
-          "Low budget price"
-        ],
-        "top_con": "Georgette needs careful wash",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Pack of 6 Women Bikini Multicolor Panty",
-      "price": 298,
-      "category": "Fashion",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/panty/h/w/z/s-3-new26-pnt-205-6-pack3-s-my-lone-original-imahmgrfg7ya22a9.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/santiq-women-bikini-multicolor-panty/p/itm02fbcca0ad3f8?pid=PANHTNNNQKHG9PFG&lid=LSTPANHTNNNQKHG9PFGMJHVDT&marketplace=FLIPKART&store=clo&srno=b_1_10&otracker=browse&fm=organic&iid=65888e2b-f879-42f1-ba66-805f65c9d29d.PANHTNNNQKHG9PFG.SEARCH&ppt=None&ppn=None&ssid=5nnn6too8g0000001796261504430&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:45.144499",
-      "quick_analysis": {
-        "quick_score": 82,
-        "top_pros": [
-          "Pack of 6 pieces",
-          "Economical multi-pack"
-        ],
-        "top_con": "Random color assortments",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "DHANVIN LG Semi Automatic Washing Machine Lint Filter –...",
-      "price": 198,
-      "category": "Home_Kitchen",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/washing-machine-net/m/k/w/2-7-6-5-lg-semi-automatic-washing-machine-lint-filter-twin-mesh-original-imahtghkgae4qqrg.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/dhanvin-lg-semi-automatic-washing-machine-lint-filter-twin-mesh-trap-net/p/itmebec13b3f62a1?pid=WMEHTGHKHHGZHV45&lid=LSTWMEHTGHKHHGZHV4560BKIK&marketplace=FLIPKART&store=j9e&srno=b_1_1&otracker=browse&fm=organic&iid=b3fd1817-04b3-40dd-969b-cff3047e71b0.WMEHTGHKHHGZHV45.SEARCH&ppt=None&ppn=None&ssid=jxemokfnow0000001796261508460&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:49.816403",
-      "quick_analysis": {
-        "quick_score": 72,
-        "top_pros": [
-          "Exact LG replacement fit",
-          "Traps lint effectively"
-        ],
-        "top_con": "Plastic quality feels cheap",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Wonder Star Extractor Blade, Fit for NutriBullet 600w /...",
-      "price": 804,
-      "category": "Home_Kitchen",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/mixer-grinder-coupler/a/s/k/extractor-blade-fit-for-nutribullet-600w-900w-pro-extractor-original-imah95jhfkngyqkg.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/wonder-star-extractor-blade-fit-nutribullet-600w-900w-pro-blade-series-mixer-grinder-coupler/p/itm8797a5e604b5f?pid=MGCH7N4JN9GR6UET&lid=LSTMGCH7N4JN9GR6UETJWNJ0F&marketplace=FLIPKART&store=j9e&srno=b_1_2&otracker=browse&fm=organic&iid=b3fd1817-04b3-40dd-969b-cff3047e71b0.MGCH7N4JN9GR6UET.SEARCH&ppt=None&ppn=None&ssid=jxemokfnow0000001796261508460&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:49.816675",
-      "quick_analysis": {
-        "quick_score": 75,
-        "top_pros": [
-          "Fits NutriBullet models",
-          "Sharp stainless steel"
-        ],
-        "top_con": "Rubber gasket wears fast",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "POHLINO Immersion Heater Rod 1500 W-(Pack of 2) 1500 W ...",
-      "price": 738,
-      "category": "Home_Kitchen",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/q/c/b/1500-immersion-heater-rod-1500-w-wrixty-original-imahgnhmjwgtjgwz.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/pohlino-immersion-heater-rod-1500-w-pack-2-w/p/itmefa310268fc21?pid=IMMHTGG9HGSDU8XN&lid=LSTIMMHTGG9HGSDU8XNHUCMTX&marketplace=FLIPKART&store=j9e&srno=b_1_3&otracker=browse&fm=organic&iid=b3fd1817-04b3-40dd-969b-cff3047e71b0.IMMHTGG9HGSDU8XN.SEARCH&ppt=None&ppn=None&ssid=jxemokfnow0000001796261508460&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:49.816934",
-      "quick_analysis": {
-        "quick_score": 68,
-        "top_pros": [
-          "Pack of two rods",
-          "High heating power"
-        ],
-        "top_con": "Electric shock safety concerns",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "POHLINO Rod 1000-(Pack of 2) 1500 W Immersion Heater Ro...",
-      "price": 738,
-      "category": "Home_Kitchen",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/b/9/i/1000-rod-1000-wrixty-original-imahgnhnk7nydhqq.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/pohlino-rod-1000-pack-2-1500-w-immersion-heater/p/itm0421647fe3916?pid=IMMHTGG9D7SFAHQ4&lid=LSTIMMHTGG9D7SFAHQ4NISPNI&marketplace=FLIPKART&store=j9e&srno=b_1_4&otracker=browse&fm=organic&iid=b3fd1817-04b3-40dd-969b-cff3047e71b0.IMMHTGG9D7SFAHQ4.SEARCH&ppt=None&ppn=None&ssid=jxemokfnow0000001796261508460&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:49.817174",
-      "quick_analysis": {
-        "quick_score": 67,
-        "top_pros": [
-          "Affordable bundle pack",
-          "Heats water quickly"
-        ],
-        "top_con": "Durability is quite low",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "POHLINO 1500w_25_high quality-(Pack of 2) 1500 W Immers...",
-      "price": 799,
-      "category": "Home_Kitchen",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/w/r/o/1500-1500w-25-high-quality-wrixty-original-imahgnhnsvhxzf4x.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/pohlino-1500w-25-high-quality-pack-2-1500-w-immersion-heater-rod/p/itm34204ffab7c0e?pid=IMMHTGG9GTUSFYRW&lid=LSTIMMHTGG9GTUSFYRWGIIL1A&marketplace=FLIPKART&store=j9e&srno=b_1_5&otracker=browse&fm=organic&iid=b3fd1817-04b3-40dd-969b-cff3047e71b0.IMMHTGG9GTUSFYRW.SEARCH&ppt=None&ppn=None&ssid=jxemokfnow0000001796261508460&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:49.817390",
-      "quick_analysis": {
-        "quick_score": 69,
-        "top_pros": [
-          "Dual pack convenience",
-          "Fast heating performance"
-        ],
-        "top_con": "High power consumption risk",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "POHLINO 1500w_08-(Pack of 2) 1500 W Immersion Heater Ro...",
-      "price": 738,
-      "category": "Home_Kitchen",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/g/t/i/1500-1500w-08-wrixty-original-imahgnhmh8v2fgp5.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/pohlino-1500w-08-pack-2-1500-w-immersion-heater-rod/p/itmc6aa04d9be889?pid=IMMHTGGAQPKNFYC7&lid=LSTIMMHTGGAQPKNFYC7M4IEGB&marketplace=FLIPKART&store=j9e&srno=b_1_6&otracker=browse&fm=organic&iid=b3fd1817-04b3-40dd-969b-cff3047e71b0.IMMHTGGAQPKNFYC7.SEARCH&ppt=None&ppn=None&ssid=jxemokfnow0000001796261508460&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:49.817611",
-      "quick_analysis": {
-        "quick_score": 66,
-        "top_pros": [
-          "Value pack pricing",
-          "Standard 1500w capacity"
-        ],
-        "top_con": "Unbranded quality assurance",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "POHLINO 1500w_20-(Pack of 2) 1500 W Immersion Heater Ro...",
-      "price": 738,
-      "category": "Home_Kitchen",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/h/b/f/1000-tredon-hitbit-original-imahgyqwdtgda5vj.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/pohlino-1500w-20-pack-2-1500-w-immersion-heater-rod/p/itm9e3fa2e2580fb?pid=IMMHTGG9GJCPTTZH&lid=LSTIMMHTGG9GJCPTTZHV0JHVG&marketplace=FLIPKART&store=j9e&srno=b_1_7&otracker=browse&fm=organic&iid=b3fd1817-04b3-40dd-969b-cff3047e71b0.IMMHTGG9GJCPTTZH.SEARCH&ppt=None&ppn=None&ssid=jxemokfnow0000001796261508460&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:49.817838",
-      "quick_analysis": {
-        "quick_score": 67,
-        "top_pros": [
-          "Two immersion rods included",
-          "Quick water heating"
-        ],
-        "top_con": "Short wire cord length",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "POHLINO 1500w_15-(Pack of 2) 1500 W Immersion Heater Ro...",
-      "price": 738,
-      "category": "Home_Kitchen",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/a/6/b/1500-1500w-15-wrixty-original-imahgnhmhjdvnvc3.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/pohlino-1500w-15-pack-2-1500-w-immersion-heater-rod/p/itma9b37e4a7598f?pid=IMMHTGG9JUYGM78U&lid=LSTIMMHTGG9JUYGM78UEUCCEL&marketplace=FLIPKART&store=j9e&srno=b_1_8&otracker=browse&fm=organic&iid=b3fd1817-04b3-40dd-969b-cff3047e71b0.IMMHTGG9JUYGM78U.SEARCH&ppt=None&ppn=None&ssid=jxemokfnow0000001796261508460&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:49.818069",
-      "quick_analysis": {
-        "quick_score": 68,
-        "top_pros": [
-          "Economical twin pack",
-          "Heats buckets fast"
-        ],
-        "top_con": "Flimsy construction quality",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "POHLINO 1500 watt-(Pack of 2) 1500 W Immersion Heater R...",
-      "price": 738,
-      "category": "Home_Kitchen",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/6/p/z/2000-2000-watt-wrixty-original-imahgnhnjuspmftg.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/pohlino-1500-watt-pack-2-w-immersion-heater-rod/p/itmcb34aa5ff0842?pid=IMMHTGG92PWQUMQB&lid=LSTIMMHTGG92PWQUMQBUE2S0V&marketplace=FLIPKART&store=j9e&srno=b_1_9&otracker=browse&fm=organic&iid=b3fd1817-04b3-40dd-969b-cff3047e71b0.IMMHTGG92PWQUMQB.SEARCH&ppt=None&ppn=None&ssid=jxemokfnow0000001796261508460&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:49.818284",
-      "quick_analysis": {
-        "quick_score": 67,
-        "top_pros": [
-          "Handy multi-pack",
-          "Standard wattage output"
-        ],
-        "top_con": "Heating element burns out",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "POHLINO 1000 watts electric immersion rod-(Pack of 2) 1...",
-      "price": 799,
-      "category": "Home_Kitchen",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/5/r/u/1000-1000-watts-electric-immersion-rod-wrixty-original-imahgnhnahsuu9zf.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/pohlino-1000-watts-electric-immersion-rod-pack-2-1500-w-heater-rod/p/itme98217dfebd9e?pid=IMMHTGG9J5DFUFJH&lid=LSTIMMHTGG9J5DFUFJHG5XJD7&marketplace=FLIPKART&store=j9e&srno=b_1_10&otracker=browse&fm=organic&iid=b3fd1817-04b3-40dd-969b-cff3047e71b0.IMMHTGG9J5DFUFJH.SEARCH&ppt=None&ppn=None&ssid=jxemokfnow0000001796261508460&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:49.818498",
-      "quick_analysis": {
-        "quick_score": 65,
-        "top_pros": [
-          "Budget friendly price",
-          "Dual heater bundle"
-        ],
-        "top_con": "Conflicting wattage description",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "MI FASHION Nail Polish Top Coat Showcases Broad Brush I...",
-      "price": 290,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/nail-polish/s/9/b/45-nail-polish-top-coat-showcases-broad-brush-in-a-premium-original-imahtngwyc7eqad6.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/mi-fashion-nail-polish-top-coat-showcases-broad-brush-premium-product-red-giltter-pinkish-red-hot-lava/p/itm34a7a77fc4ff3?pid=NLPHTNGWR89YUJ7T&lid=LSTNLPHTNGWR89YUJ7TNS3G39&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_1&otracker=browse&fm=organic&iid=b1224d7f-f283-4da6-95ee-b030774ecdad.NLPHTNGWR89YUJ7T.SEARCH&ppt=None&ppn=None&ssid=s2i0kxf79s0000001796261514056&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:55.036883",
-      "quick_analysis": {
-        "quick_score": 65,
-        "top_pros": [
-          "Broad brush application",
-          "Vibrant glitter finish"
-        ],
-        "top_con": "Limited shade availability online",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "vnz Beauty Blender Sponge Set of 7 in a Storage Bottle ...",
-      "price": 149,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/puff-sponge/m/f/w/beauty-blender-sponge-set-of-7-in-a-storage-bottle-for-daily-original-imahtnggyavfbkbb.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/vnz-beauty-blender-sponge-set-7-storage-bottle-daily-makeup-application/p/itm0716bffdce8f4?pid=PFSHTNGGPQSZBHKG&lid=LSTPFSHTNGGPQSZBHKGKOTORG&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_2&otracker=browse&fm=organic&iid=b1224d7f-f283-4da6-95ee-b030774ecdad.PFSHTNGGPQSZBHKG.SEARCH&ppt=None&ppn=None&ssid=s2i0kxf79s0000001796261514056&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:55.037981",
-      "quick_analysis": {
-        "quick_score": 70,
-        "top_pros": [
-          "Convenient storage bottle",
-          "Multiple sponges included"
-        ],
-        "top_con": "Sponge durability is unknown",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "DEVSA Chrome Nail Powder (Silver, Gold & Brown), 3 x Sp...",
-      "price": 210,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/nail-art/t/j/9/chrome-nail-powder-silver-gold-brown-3-x-sponge-applicators-055-original-imahtnhe7hetn9hf.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/devsa-chrome-nail-powder-silver-gold-brown-3-x-sponge-applicators-055/p/itm02ac22ac6ec64?pid=NLAHTNG8YSU349S7&lid=LSTNLAHTNG8YSU349S7WQEJIC&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_3&otracker=browse&fm=organic&iid=b1224d7f-f283-4da6-95ee-b030774ecdad.NLAHTNG8YSU349S7.SEARCH&ppt=None&ppn=None&ssid=s2i0kxf79s0000001796261514056&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:55.038202",
-      "quick_analysis": {
-        "quick_score": 68,
-        "top_pros": [
-          "Trendy metallic chrome",
-          "Includes applicator sponges"
-        ],
-        "top_con": "Messy application process",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "DEVSA Chrome Nail Powder (Silver, Gold & Brown), 3 x Sp...",
-      "price": 210,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/nail-art/i/f/u/chrome-nail-powder-silver-gold-brown-3-x-sponge-applicators-126-original-imahtnh2zavhbuku.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/devsa-chrome-nail-powder-silver-gold-brown-3-x-sponge-applicators-126/p/itm3d18bad48db91?pid=NLAHTNH2FXHBMMGV&lid=LSTNLAHTNH2FXHBMMGVTHYQBS&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_4&otracker=browse&fm=organic&iid=b1224d7f-f283-4da6-95ee-b030774ecdad.NLAHTNH2FXHBMMGV.SEARCH&ppt=None&ppn=None&ssid=s2i0kxf79s0000001796261514056&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:55.038413",
-      "quick_analysis": {
-        "quick_score": 68,
-        "top_pros": [
-          "Multiple metallic shades",
-          "Includes sponge tools"
-        ],
-        "top_con": "Product fallout during use",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "maunakea Collagen Lip Mask for Pink Lips, Dark Lip Ligh...",
-      "price": 242,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lip-plumper/0/x/s/sheet-lip-mask-balm-care-nourishing-hydrating-repairing-pink-original-imahzgrnks9fmvnf.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/maunakea-collagen-lip-mask-pink-lips-dark-lightening/p/itmc218faebc0ea8?pid=LPPHSG9ZU2FAS9YD&lid=LSTLPPHSG9ZU2FAS9YDZZCVQR&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_5&otracker=browse&fm=organic&iid=b1224d7f-f283-4da6-95ee-b030774ecdad.LPPHSG9ZU2FAS9YD.SEARCH&ppt=None&ppn=None&ssid=s2i0kxf79s0000001796261514056&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:55.038651",
-      "quick_analysis": {
-        "quick_score": 60,
-        "top_pros": [
-          "Collagen enriched formula",
-          "Targets dark lips"
-        ],
-        "top_con": "Results take time",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "Mavles Beauty Radiant 6 Shade Face Highlighter Kit for ...",
-      "price": 219,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/highlighter/w/p/o/12-radiant-6-shade-face-highlighter-kit-for-party-makeup-mavles-original-imahtnh2v3zkhqyt.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/mavles-beauty-radiant-6-shade-face-highlighter-kit-party-makeup/p/itm278126159eb07?pid=HGLHTNHVD8QGGYGR&lid=LSTHGLHTNHVD8QGGYGRTPDZGJ&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_6&otracker=browse&fm=organic&iid=b1224d7f-f283-4da6-95ee-b030774ecdad.HGLHTNHVD8QGGYGR.SEARCH&ppt=None&ppn=None&ssid=s2i0kxf79s0000001796261514056&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:55.038898",
+      "flipkart_url": "https://www.flipkart.com/ai-pulse-2-fe-blue-64-gb/p/itm53496a1ee974d?pid=MOBHQZVX9JGVG3XF&lid=LSTMOBHQZVX9JGVG3XFDPT9GC&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_9&otracker=browse&fm=organic&iid=b8f0557d-01e8-452b-94ae-fece20e79f0b.MOBHQZVX9JGVG3XF.SEARCH&ppt=None&ppn=None&ssid=69cq4mzt400000001796357099433&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:04:59.874141",
       "quick_analysis": {
         "quick_score": 62,
         "top_pros": [
-          "Six diverse shades",
-          "Great for parties"
+          "Deep discount deal",
+          "Low effective price"
         ],
-        "top_con": "Powder might be chalky",
+        "top_con": "Niche brand name",
         "quick_verdict": "Wait for more data"
       }
     },
     {
-      "name": "DEVSA Manicure Set 6 in 1 for Men & Women | SS 304 Nail...",
-      "price": 250,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/nail-clipper-cutter/0/4/f/manicure-set-6-in-1-for-men-women-ss-304-nail-cutter-kit-062-1-original-imahtnhvqsvbyzxb.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/devsa-manicure-set-6-1-men-women-ss-304-nail-cutter-kit-062/p/itm0b8d601219249?pid=NCCHTNHVG5UBH7QQ&lid=LSTNCCHTNHVG5UBH7QQRQ50UT&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_7&otracker=browse&fm=organic&iid=b1224d7f-f283-4da6-95ee-b030774ecdad.NCCHTNHVG5UBH7QQ.SEARCH&ppt=None&ppn=None&ssid=s2i0kxf79s0000001796261514056&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:55.039091",
+      "name": "vivo T5 Lite 44W 5G (Wave Blue, 64 GB)",
+      "price": 17999,
+      "category": "Electronics",
+      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/j/b/6/-original-imahrfe8evh9wvzp.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/vivo-t5-lite-44w-5g-wave-blue-64-gb/p/itm5420c578ec2df?pid=MOBHQSFFCMZN6GBC&lid=LSTMOBHQSFFCMZN6GBCPWZJQM&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_10&otracker=browse&fm=organic&iid=b8f0557d-01e8-452b-94ae-fece20e79f0b.MOBHQSFFCMZN6GBC.SEARCH&ppt=None&ppn=None&ssid=69cq4mzt400000001796357099433&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:04:59.874216",
       "quick_analysis": {
-        "quick_score": 75,
+        "quick_score": 78,
         "top_pros": [
-          "Stainless steel material",
-          "Essential six tools"
+          "Fast charging support",
+          "Good design aesthetics"
         ],
-        "top_con": "Case quality feels cheap",
+        "top_con": "High initial MRP",
         "quick_verdict": "Worth checking"
       }
     },
     {
-      "name": "vnz Face Blending Puff Set of 7 with Makeup Storage Jar...",
-      "price": 149,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/puff-sponge/x/i/l/face-blending-puff-set-of-7-with-makeup-storage-jar-for-daily-original-imahtnggwncccfgh.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/vnz-face-blending-puff-set-7-makeup-storage-jar-daily-application/p/itm30f6f22c8d229?pid=PFSHTNGG29HGQ7VU&lid=LSTPFSHTNGG29HGQ7VUFIJ5SY&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_8&otracker=browse&fm=organic&iid=b1224d7f-f283-4da6-95ee-b030774ecdad.PFSHTNGG29HGQ7VU.SEARCH&ppt=None&ppn=None&ssid=s2i0kxf79s0000001796261514056&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:55.039290",
+      "name": "Women Viscose Rayon Kurta Pant Set",
+      "price": 498,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/ethnic-set/m/j/n/m-ethnicset68-navdurgakri-original-imahzpz26drehdvw.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/decd-women-kurta-pant-set/p/itm0eefe3b47a757?pid=ETHHTZS6NSJVAG29&lid=LSTETHHTZS6NSJVAG29HNS597&marketplace=FLIPKART&store=clo&srno=b_1_1&otracker=browse&fm=organic&iid=3f64ea06-ab7f-4d57-8f9a-e71be1be09b5.ETHHTZS6NSJVAG29.SEARCH&ppt=None&ppn=None&ssid=yb5u74twuo0000001796357102938&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:03.593433",
+      "quick_analysis": {
+        "quick_score": 75,
+        "top_pros": [
+          "Affordable pricing",
+          "Comfortable rayon fabric"
+        ],
+        "top_con": "Potential color fading",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Tunic Palazzos Co-ords Set",
+      "price": 378,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/apparel-set/4/c/y/s-1131sky-co-ords-sworny-fashion-original-imahr8hcvzuhfr6u.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/herin-enterprise-tunic-palazzos-co-ords-set/p/itm395bf3937a0a7?pid=AZTHR8QZBST2CDUT&lid=LSTAZTHR8QZBST2CDUTCEVDV8&marketplace=FLIPKART&store=clo&srno=b_1_2&otracker=browse&fm=organic&iid=3f64ea06-ab7f-4d57-8f9a-e71be1be09b5.AZTHR8QZBST2CDUT.SEARCH&ppt=None&ppn=None&ssid=yb5u74twuo0000001796357102938&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:03.593547",
       "quick_analysis": {
         "quick_score": 70,
         "top_pros": [
-          "Handy storage jar",
-          "Soft blending puffs"
+          "Trendy co-ords set",
+          "Multiple size options"
         ],
-        "top_con": "Puffs absorb too much product",
+        "top_con": "Unverified fabric quality",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Boys Festive & Party, Wedding Kurta and Pyjama Set",
+      "price": 385,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/kids-ethnic-set/5/k/a/5-6-years-kurta-and-pyjama-set-cotton-silk-embroidered-full-original-imahtzpxmrdthbzc.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/ssfashiontouch-boys-festive-party-wedding-kurta-pyjama-set/p/itm0004b7773af90?pid=KETHTZQRGDEH8JMS&lid=LSTKETHTZQRGDEH8JMSHND7IG&marketplace=FLIPKART&store=clo&srno=b_1_3&otracker=browse&fm=organic&iid=3f64ea06-ab7f-4d57-8f9a-e71be1be09b5.KETHTZQRGDEH8JMS.SEARCH&ppt=None&ppn=None&ssid=yb5u74twuo0000001796357102938&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:03.593645",
+      "quick_analysis": {
+        "quick_score": 72,
+        "top_pros": [
+          "Festive party wear",
+          "Wide age range"
+        ],
+        "top_con": "May cause skin irritation",
         "quick_verdict": "Worth checking"
       }
     },
     {
-      "name": "DEVSA Manicure Set 6 in 1 for Men & Women | SS 304 Nail...",
-      "price": 250,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/nail-clipper-cutter/q/g/3/manicure-set-6-in-1-for-men-women-ss-304-nail-cutter-kit-287-1-original-imahtnhwszr6sgmn.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/devsa-manicure-set-6-1-men-women-ss-304-nail-cutter-kit-287/p/itm3198692fbe2c5?pid=NCCHTNHWZEQYMZHH&lid=LSTNCCHTNHWZEQYMZHH8FGZ4J&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_9&otracker=browse&fm=organic&iid=b1224d7f-f283-4da6-95ee-b030774ecdad.NCCHTNHWZEQYMZHH.SEARCH&ppt=None&ppn=None&ssid=s2i0kxf79s0000001796261514056&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:55.039484",
+      "name": "Solid Kurta, Patiala & Dupatta Set",
+      "price": 998,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/salwar-kurta-dupatta/1/l/q/l-kruti-hevny-original-imahtnhfpuwahzzh.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/aish-n-bless-solid-kurta-patiala-dupatta-set/p/itm0574ac77ba6e3?pid=SWDHTZRAF4GJNR5G&lid=LSTSWDHTZRAF4GJNR5GRWJLQ6&marketplace=FLIPKART&store=clo&srno=b_1_4&otracker=browse&fm=organic&iid=3f64ea06-ab7f-4d57-8f9a-e71be1be09b5.SWDHTZRAF4GJNR5G.SEARCH&ppt=None&ppn=None&ssid=yb5u74twuo0000001796357102938&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:03.593752",
+      "quick_analysis": {
+        "quick_score": 74,
+        "top_pros": [
+          "Complete ethnic set",
+          "Traditional patiala style"
+        ],
+        "top_con": "Dupatta fabric quality unknown",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Printed Pure Cotton A-line Kurta for Women",
+      "price": 339,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/kurta/i/v/v/xl-nt-22-nandani-textile-original-imahtgw9yh5fc3zd.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/nandani-textile-women-printed-a-line-kurta/p/itm49da0e4c072c4?pid=KTAHTGWA7XAT5EQU&lid=LSTKTAHTGWA7XAT5EQUZAHE9U&marketplace=FLIPKART&store=clo&srno=b_1_5&otracker=browse&fm=organic&iid=3f64ea06-ab7f-4d57-8f9a-e71be1be09b5.KTAHTGWA7XAT5EQU.SEARCH&ppt=None&ppn=None&ssid=yb5u74twuo0000001796357102938&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:03.593845",
+      "quick_analysis": {
+        "quick_score": 78,
+        "top_pros": [
+          "Pure cotton material",
+          "Breathable a-line design"
+        ],
+        "top_con": "Prone to cotton shrinkage",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Tie-Dye Bollywood Chiffon Saree",
+      "price": 699,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/sari/a/2/g/free-s-choudhary-green-pink-in-d5-aarunika-sbt-unstitched-original-imahth8zzryfuek5.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/aarunika-amt-tie-dye-bollywood-chiffon-saree/p/itm067e06985b321?pid=SARHTZHSE73DHNZV&lid=LSTSARHTZHSE73DHNZVYE4MWS&marketplace=FLIPKART&store=clo&srno=b_1_6&otracker=browse&fm=organic&iid=3f64ea06-ab7f-4d57-8f9a-e71be1be09b5.SARHTZHSE73DHNZV.SEARCH&ppt=None&ppn=None&ssid=yb5u74twuo0000001796357102938&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:03.593938",
+      "quick_analysis": {
+        "quick_score": 71,
+        "top_pros": [
+          "Stylish Bollywood look",
+          "Attractive tie-dye pattern"
+        ],
+        "top_con": "Chiffon requires delicate handling",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Women Hipster Red Panty",
+      "price": 197,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/panty/y/a/2/m-1-np-red-flawless-fitt-original-imahpwyfz2gharfy.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/vedent-women-hipster-red-panty/p/itm08ce359390f97?pid=PANHTZM8QHPFSXHC&lid=LSTPANHTZM8QHPFSXHCTGJOPY&marketplace=FLIPKART&store=clo&srno=b_1_7&otracker=browse&fm=organic&iid=3f64ea06-ab7f-4d57-8f9a-e71be1be09b5.PANHTZM8QHPFSXHC.SEARCH&ppt=None&ppn=None&ssid=yb5u74twuo0000001796357102938&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:03.594027",
+      "quick_analysis": {
+        "quick_score": 76,
+        "top_pros": [
+          "Very budget friendly",
+          "Comfortable daily wear"
+        ],
+        "top_con": "Limited durability over time",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Women Graphic Print Round Neck Pink Sweater",
+      "price": 450,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/sweatshirt/r/k/7/s-cali-metronaut-original-imahtb3mpxzhkvag.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/2013-usk-collection-graphic-print-round-neck-casual-women-pink-sweater/p/itm10438b6c7c484?pid=SWTHTZR947VHSWRM&lid=LSTSWTHTZR947VHSWRMII21UW&marketplace=FLIPKART&store=clo&srno=b_1_8&otracker=browse&fm=organic&iid=3f64ea06-ab7f-4d57-8f9a-e71be1be09b5.SWTHTZR947VHSWRM.SEARCH&ppt=None&ppn=None&ssid=yb5u74twuo0000001796357102938&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:03.594125",
+      "quick_analysis": {
+        "quick_score": 68,
+        "top_pros": [
+          "Extensive size range",
+          "Cute graphic print"
+        ],
+        "top_con": "Synthetic wool blend quality",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "MDTSTORES Solid White Lungi",
+      "price": 195,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lungi/m/c/s/free-plane-mdtstores-original-imahteppuh5h78es.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/mdtstores-solid-white-lungi/p/itm2edd923e38717?pid=LNGHTEPPMGGNYBGZ&lid=LSTLNGHTEPPMGGNYBGZY8D2J2&marketplace=FLIPKART&store=clo&srno=b_1_9&otracker=browse&fm=organic&iid=3f64ea06-ab7f-4d57-8f9a-e71be1be09b5.LNGHTEPPMGGNYBGZ.SEARCH&ppt=None&ppn=None&ssid=yb5u74twuo0000001796357102938&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:03.594212",
       "quick_analysis": {
         "quick_score": 75,
         "top_pros": [
-          "Durable stainless steel",
-          "Compact travel size"
+          "Low pocket price",
+          "Essential daily use"
         ],
-        "top_con": "Clippers may dull quickly",
+        "top_con": "Basic unstitched fabric feel",
         "quick_verdict": "Worth checking"
       }
     },
     {
-      "name": "Square Beauty Huda Beauty Shade 150 Foundation (skin)",
-      "price": 999,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/foundation/x/4/a/30-mac-25-coverage-faundation-square-beauty-original-imahtnfmredmfycn.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/square-beauty-huda-shade-150-foundation-skin/p/itm1b2717b4d9fef?pid=FNDHTMBGVKQ8XAPZ&lid=LSTFNDHTMBGVKQ8XAPZJN01IK&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_10&otracker=browse&fm=organic&iid=b1224d7f-f283-4da6-95ee-b030774ecdad.FNDHTMBGVKQ8XAPZ.SEARCH&ppt=None&ppn=None&ssid=s2i0kxf79s0000001796261514056&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-03T01:31:55.039677",
+      "name": "Baby Girls Maxi/Full Length Festive/Wedding Dress",
+      "price": 330,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/kids-dress/b/z/e/5-6-years-n-f-340-5-6-years-trefle-trend-original-imahqt6te6myyjee.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/mdmongaldresses-baby-girls-maxi-full-length-festive-wedding-dress/p/itm1451a8e165fd8?pid=KDEHTZZZH9D4SV8K&lid=LSTKDEHTZZZH9D4SV8KSZFB6H&marketplace=FLIPKART&store=clo&srno=b_1_10&otracker=browse&fm=organic&iid=3f64ea06-ab7f-4d57-8f9a-e71be1be09b5.KDEHTZZZH9D4SV8K.SEARCH&ppt=None&ppn=None&ssid=yb5u74twuo0000001796357102938&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:03.594306",
       "quick_analysis": {
-        "quick_score": 55,
+        "quick_score": 69,
         "top_pros": [
-          "Decent quantity size",
-          "Popular shade match"
+          "Festive party maxi",
+          "Attractive kids styling"
         ],
-        "top_con": "Authenticity verification needed",
+        "top_con": "Mesh might scratch skin",
         "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Dainty TECH Immersion Water Heater Rod for Home | Fast ...",
+      "price": 294,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/e/f/q/2000-immersion-water-heater-rod-for-home-fast-heating-rod-dtc-original-imahtgtrxzhzhpe9.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/dainty-tech-immersion-water-heater-rod-home-fast-heating-dtc-007-2000-w/p/itmf3df005c9c59e?pid=IMMHTGTRAG6CYEQQ&lid=LSTIMMHTGTRAG6CYEQQD6DDLK&marketplace=FLIPKART&store=j9e&srno=b_1_1&otracker=browse&fm=organic&iid=e8be9e77-ed4d-426d-94a5-a3e227fbd55f.IMMHTGTRAG6CYEQQ.SEARCH&ppt=None&ppn=None&ssid=lifgo9bomo0000001796357107253&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:08.556556",
+      "quick_analysis": {
+        "quick_score": 75,
+        "top_pros": [
+          "Fast heating",
+          "2000 W capacity"
+        ],
+        "top_con": "Electrical safety concerns",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "LCROSS Bottle Rack Holder | Compatible with Whirlpool S...",
+      "price": 450,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/fridge-door-shelf/g/7/o/bottle-rack-holder-compatible-with-whirlpool-single-door-original-imahs76agk9eafx8.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/lcross-bottle-rack-holder-compatible-whirlpool-single-door-refrigerator-fridge-shelf/p/itmf77bfdc189653?pid=FDSHS76A87SSZPRE&lid=LSTFDSHS76A87SSZPREJCU00E&marketplace=FLIPKART&store=j9e&srno=b_1_2&otracker=browse&fm=organic&iid=e8be9e77-ed4d-426d-94a5-a3e227fbd55f.FDSHS76A87SSZPRE.SEARCH&ppt=None&ppn=None&ssid=lifgo9bomo0000001796357107253&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:08.556694",
+      "quick_analysis": {
+        "quick_score": 70,
+        "top_pros": [
+          "Perfect fit",
+          "Durable plastic"
+        ],
+        "top_con": "Check model compatibility",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "heoluix 2000watt water heating immersion shock proof 20...",
+      "price": 300,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/q/b/n/2000-2000watt-water-heating-immersion-shock-proof-heoluix-original-imahtjfxcxzyxnhp.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/heoluix-2000watt-water-heating-immersion-shock-proof-2000-w-heater-rod/p/itm6412b9bcf55b7?pid=IMMHTJFX93ZDNWFU&lid=LSTIMMHTJFX93ZDNWFU9MSCNP&marketplace=FLIPKART&store=j9e&srno=b_1_3&otracker=browse&fm=organic&iid=e8be9e77-ed4d-426d-94a5-a3e227fbd55f.IMMHTJFX93ZDNWFU.SEARCH&ppt=None&ppn=None&ssid=lifgo9bomo0000001796357107253&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:08.556797",
+      "quick_analysis": {
+        "quick_score": 65,
+        "top_pros": [
+          "Affordable price",
+          "High wattage"
+        ],
+        "top_con": "Unknown brand reliability",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "OMEN 1500W Immersion Water Heater Rod, ISI Certified, 1...",
+      "price": 565,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/o/f/f/1500-1500w-immersion-water-heater-rod-spiral-heating-element-original-imahtk92grztuynn.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/omen-1500w-immersion-water-heater-rod-isi-certified-1500-w-shock-proof-rod/p/itm505105f415c4f?pid=IMMHTJ9YY7QS38Y5&lid=LSTIMMHTJ9YY7QS38Y5USBETY&marketplace=FLIPKART&store=j9e&srno=b_1_4&otracker=browse&fm=organic&iid=e8be9e77-ed4d-426d-94a5-a3e227fbd55f.IMMHTJ9YY7QS38Y5.SEARCH&ppt=None&ppn=None&ssid=lifgo9bomo0000001796357107253&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:08.556903",
+      "quick_analysis": {
+        "quick_score": 78,
+        "top_pros": [
+          "ISI certified",
+          "Shock proof build"
+        ],
+        "top_con": "Lower 1500W power",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "heoluix 2000 WATT WATER HEATING IMMERSION ROD WATER AND...",
+      "price": 300,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/7/d/j/2000-2000-watt-water-heating-immersion-rod-water-and-shock-proof-original-imahtjfh2edgp4rz.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/heoluix-2000-watt-water-heating-immersion-rod-shock-proof-w-heater/p/itm483b2b432ab35?pid=IMMHTJFHZQAF4M5U&lid=LSTIMMHTJFHZQAF4M5UYGZHYH&marketplace=FLIPKART&store=j9e&srno=b_1_5&otracker=browse&fm=organic&iid=e8be9e77-ed4d-426d-94a5-a3e227fbd55f.IMMHTJFHZQAF4M5U.SEARCH&ppt=None&ppn=None&ssid=lifgo9bomo0000001796357107253&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:08.557005",
+      "quick_analysis": {
+        "quick_score": 65,
+        "top_pros": [
+          "Very cheap",
+          "High power output"
+        ],
+        "top_con": "Questionable build quality",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Volans Washing Balls for Washing Machine_VL-004_50pc se...",
+      "price": 185,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/washing-machine-net/o/q/n/50-1-5-1-5-washing-balls-for-washing-machine-vl-004-50pc-set-original-imahthrdgw4hwhnd.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/volans-washing-balls-machine-vl-004-50pc-set-machine-net/p/itmfc729292d891d?pid=WMEHTHRDGTAQZS78&lid=LSTWMEHTHRDGTAQZS78TRWBXK&marketplace=FLIPKART&store=j9e&srno=b_1_6&otracker=browse&fm=organic&iid=e8be9e77-ed4d-426d-94a5-a3e227fbd55f.WMEHTHRDGTAQZS78.SEARCH&ppt=None&ppn=None&ssid=lifgo9bomo0000001796357107253&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:08.557097",
+      "quick_analysis": {
+        "quick_score": 60,
+        "top_pros": [
+          "Large 50pc set",
+          "Improves washing"
+        ],
+        "top_con": "Plastic durability doubts",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Zenexa by ZENEXA HEAVY DUTY LAUNDRY IRON 3KG 750W ELECT...",
+      "price": 949,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/iron/1/y/2/heavy-duty-laundry-iron-3kg-750w-electric-press-with-code-heavy-original-imahtg92byhsz89g.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/zenexa-heavy-duty-laundry-iron-3kg-750w-electric-press-code-base-750-w-dry/p/itm08c1384cff160?pid=IRNHTG93PTDDN27J&lid=LSTIRNHTG93PTDDN27JAGCIKV&marketplace=FLIPKART&store=j9e&srno=b_1_7&otracker=browse&fm=organic&iid=e8be9e77-ed4d-426d-94a5-a3e227fbd55f.IRNHTG93PTDDN27J.SEARCH&ppt=None&ppn=None&ssid=lifgo9bomo0000001796357107253&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:08.557206",
+      "quick_analysis": {
+        "quick_score": 72,
+        "top_pros": [
+          "Heavy duty base",
+          "Good for laundry"
+        ],
+        "top_con": "Very heavy weight",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "OMEN 1500W Immersion Water Heater Rod Spiral Heating El...",
+      "price": 548,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/i/q/r/1500-1500w-immersion-water-heater-rod-spiral-heating-element-original-imahtk92mgzpz3fz.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/omen-1500w-immersion-water-heater-rod-spiral-heating-element-1500-w-shock-proof/p/itmb38050312a964?pid=IMMHTK92EA4JEP5A&lid=LSTIMMHTK92EA4JEP5AQ70RH6&marketplace=FLIPKART&store=j9e&srno=b_1_8&otracker=browse&fm=organic&iid=e8be9e77-ed4d-426d-94a5-a3e227fbd55f.IMMHTK92EA4JEP5A.SEARCH&ppt=None&ppn=None&ssid=lifgo9bomo0000001796357107253&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:08.557307",
+      "quick_analysis": {
+        "quick_score": 76,
+        "top_pros": [
+          "Spiral heating element",
+          "Certified safety"
+        ],
+        "top_con": "Slower than 2000W",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "TECHSCOPE HOMEN TIY@# 026 1000 W Dry Iron",
+      "price": 799,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/iron/l/h/x/good-product-025-techscope-original-imahtgnt8z6rm8zu.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/techscope-homen-tiy-026-1000-w-dry-iron/p/itm723e16e8dfd9f?pid=IRNHTGNTU3FTTYT8&lid=LSTIRNHTGNTU3FTTYT81Z5ENO&marketplace=FLIPKART&store=j9e&srno=b_1_9&otracker=browse&fm=organic&iid=e8be9e77-ed4d-426d-94a5-a3e227fbd55f.IRNHTGNTU3FTTYT8.SEARCH&ppt=None&ppn=None&ssid=lifgo9bomo0000001796357107253&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:08.557417",
+      "quick_analysis": {
+        "quick_score": 68,
+        "top_pros": [
+          "Standard 1000W power",
+          "Basic ironing"
+        ],
+        "top_con": "Generic brand name",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "TECHSCOPE LIGHTWEIGHT @#012 1000 W Dry Iron",
+      "price": 799,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/iron/d/u/9/lightweight-012-techscope-original-imahtghpybev5xd8.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/techscope-lightweight-012-1000-w-dry-iron/p/itmf4ba58696db3a?pid=IRNHTGHP43TGC3CE&lid=LSTIRNHTGHP43TGC3CE9ZANRE&marketplace=FLIPKART&store=j9e&srno=b_1_10&otracker=browse&fm=organic&iid=e8be9e77-ed4d-426d-94a5-a3e227fbd55f.IRNHTGHP43TGC3CE.SEARCH&ppt=None&ppn=None&ssid=lifgo9bomo0000001796357107253&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:08.557526",
+      "quick_analysis": {
+        "quick_score": 68,
+        "top_pros": [
+          "Lightweight design",
+          "Easy handling"
+        ],
+        "top_con": "Limited warranty info",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Tattvagyan Makeup Brush Organizer",
+      "price": 224,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/shopsy-makeup-brush-organizer/p/a/o/3-sp-rabbit-trio-black-aa3526-tattvagyan-original-imahtzzurfcchsgb.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/tattvagyan-makeup-brush-organizer/p/itm675519ef59fbc?pid=MBOHTP8YAHWVXJQ9&lid=LSTMBOHTP8YAHWVXJQ9GPDZUE&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_1&otracker=browse&fm=organic&iid=4627f7de-035a-4cdb-985d-dc4541faf473.MBOHTP8YAHWVXJQ9.SEARCH&ppt=None&ppn=None&ssid=8000kw57b40000001796357115293&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:15.884437",
+      "quick_analysis": {
+        "quick_score": 75,
+        "top_pros": [
+          "Affordable pricing",
+          "Multicolor design"
+        ],
+        "top_con": "Quality unknown",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Cat Beauty Yueskin Pro Concealer Palette - Smooth Blend...",
+      "price": 289,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/concealer/l/o/n/30-pro-concealer-palette-smooth-blending-multi-color-corrector-original-imahtztrcvfkptx9.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/cat-beauty-yueskin-pro-concealer-palette-smooth-blending-multi-color-corrector/p/itm9411a79e95885?pid=CLRHTZTRKFEMJRWZ&lid=LSTCLRHTZTRKFEMJRWZG50J4B&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_2&otracker=browse&fm=organic&iid=4627f7de-035a-4cdb-985d-dc4541faf473.CLRHTZTRKFEMJRWZ.SEARCH&ppt=None&ppn=None&ssid=8000kw57b40000001796357115293&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:15.884564",
+      "quick_analysis": {
+        "quick_score": 70,
+        "top_pros": [
+          "Smooth blending",
+          "Multi color corrector"
+        ],
+        "top_con": "Limited brand info",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Tattvagyan Makeup Brush Organizer",
+      "price": 229,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/shopsy-toothbrush-holder/2/j/h/sp-rabbit-trio-black-ab3474-tattvagyan-original-imahtp2qpd2qrbq2.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/tattvagyan-makeup-brush-organizer/p/itmacf57dd5d4119?pid=MBOHTP83J2PWUNGW&lid=LSTMBOHTP83J2PWUNGWEA6JXC&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_3&otracker=browse&fm=organic&iid=4627f7de-035a-4cdb-985d-dc4541faf473.MBOHTP83J2PWUNGW.SEARCH&ppt=None&ppn=None&ssid=8000kw57b40000001796357115293&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:15.884661",
+      "quick_analysis": {
+        "quick_score": 75,
+        "top_pros": [
+          "Budget friendly",
+          "Multicolor option"
+        ],
+        "top_con": "Durability unconfirmed",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "vnz Crystal Nail Manicure Filer Pack of 2 for Gentle Fi...",
+      "price": 130,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/nail-filer/m/4/k/1-crystal-nail-manicure-filer-pack-of-2-for-gentle-filing-and-original-imahtzzuffahxvx4.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/vnz-crystal-nail-manicure-filer-pack-2-gentle-filing-grooming/p/itm250d5609b6c7f?pid=NFLHTZZUJ2HGGN7P&lid=LSTNFLHTZZUJ2HGGN7PVGFA5X&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_4&otracker=browse&fm=organic&iid=4627f7de-035a-4cdb-985d-dc4541faf473.NFLHTZZUJ2HGGN7P.SEARCH&ppt=None&ppn=None&ssid=8000kw57b40000001796357115293&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:15.884768",
+      "quick_analysis": {
+        "quick_score": 80,
+        "top_pros": [
+          "Gentle filing",
+          "Pack of two"
+        ],
+        "top_con": "Fragile material",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "SKYBOAT BEST QUALITY LONG LASTING WATERPROOF BREWTIFUL ...",
+      "price": 130,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lip-liner/y/0/2/best-quality-long-lasting-waterproof-brewtiful-brown-1-pc-lip-original-imahtgqdhu6serrw.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/skyboat-best-quality-long-lasting-waterproof-brewtiful-brown-1-pc-lip-liner/p/itma204cd6430f82?pid=LLIHTGQEFWCDK6US&lid=LSTLLIHTGQEFWCDK6US2NHD2W&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_5&otracker=browse&fm=organic&iid=4627f7de-035a-4cdb-985d-dc4541faf473.LLIHTGQEFWCDK6US.SEARCH&ppt=None&ppn=None&ssid=8000kw57b40000001796357115293&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:15.884864",
+      "quick_analysis": {
+        "quick_score": 65,
+        "top_pros": [
+          "Long lasting",
+          "Waterproof formula"
+        ],
+        "top_con": "Shade accuracy risk",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "vnz Clear Crystal Glass Nail Filer Set of 2 for Regular...",
+      "price": 130,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/nail-filer/h/q/c/1-clear-crystal-glass-nail-filer-set-of-2-for-regular-manicure-original-imahtzzugyma85me.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/vnz-clear-crystal-glass-nail-filer-set-2-regular-manicure-pedicure/p/itm31423fc17f3d0?pid=NFLHTZZUUGKMNUZC&lid=LSTNFLHTZZUUGKMNUZCHOLKRG&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_6&otracker=browse&fm=organic&iid=4627f7de-035a-4cdb-985d-dc4541faf473.NFLHTZZUUGKMNUZC.SEARCH&ppt=None&ppn=None&ssid=8000kw57b40000001796357115293&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:15.884958",
+      "quick_analysis": {
+        "quick_score": 80,
+        "top_pros": [
+          "Crystal glass",
+          "Set of two"
+        ],
+        "top_con": "Easy to break",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Tattvagyan Makeup Brush Organizer",
+      "price": 236,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/shopsy-makeup-brush-organizer/7/3/t/3-sp-rabbit-trio-black-aa3537-tattvagyan-original-imahtpyf8ktbwk2h.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/tattvagyan-makeup-brush-organizer/p/itmdcd656da36856?pid=MBOHTP87EXZH5AUR&lid=LSTMBOHTP87EXZH5AURLLP5HT&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_7&otracker=browse&fm=organic&iid=4627f7de-035a-4cdb-985d-dc4541faf473.MBOHTP87EXZH5AUR.SEARCH&ppt=None&ppn=None&ssid=8000kw57b40000001796357115293&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:15.885052",
+      "quick_analysis": {
+        "quick_score": 75,
+        "top_pros": [
+          "Cheap makeup accessory",
+          "Multicolor utility"
+        ],
+        "top_con": "Basic build quality",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "glam noor Lip Duo | 2-in-1 Lipstick & Liquid Lip Gloss ...",
+      "price": 169,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/l/5/o/6-lip-duet-2-in-1-lipstick-liquid-lip-gloss-smooth-finish-glam-original-imahtzb9sgfjamfh.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/glam-noor-lip-duo-2-in-1-lipstick-liquid-gloss-smooth-finish-maroon/p/itmb3b3a3989ed57?pid=LSKHTZMHGSUAWHWK&lid=LSTLSKHTZMHGSUAWHWKKERW5N&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_8&otracker=browse&fm=organic&iid=4627f7de-035a-4cdb-985d-dc4541faf473.LSKHTZMHGSUAWHWK.SEARCH&ppt=None&ppn=None&ssid=8000kw57b40000001796357115293&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:15.885148",
+      "quick_analysis": {
+        "quick_score": 70,
+        "top_pros": [
+          "Two in one",
+          "Smooth finish"
+        ],
+        "top_con": "Sticky gloss feel",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "GLLAMGIZ 5pc made cone g_1 for hands fine tip HennaMehn...",
+      "price": 150,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/mehendi/0/i/m/120-5pc-made-cone-g-1-for-hands-fine-tip-hennamehndi-gllamgiz-original-imahtzg7gzu9yfkv.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/gllamgiz-5pc-made-cone-g-1-hands-fine-tip-hennamehndi-natural-mehendi/p/itmf9fd7adcd86cc?pid=MEHHTZNU9HTPHGSU&lid=LSTMEHHTZNU9HTPHGSUZGQCDZ&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_9&otracker=browse&fm=organic&iid=4627f7de-035a-4cdb-985d-dc4541faf473.MEHHTZNU9HTPHGSU.SEARCH&ppt=None&ppn=None&ssid=8000kw57b40000001796357115293&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:15.885239",
+      "quick_analysis": {
+        "quick_score": 68,
+        "top_pros": [
+          "Natural ingredients",
+          "Fine tip cones"
+        ],
+        "top_con": "Shelf life concerns",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "FLIPZON New Rose Gold and nude Eyeshadow Palette (18 co...",
+      "price": 194,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/eye-shadow/q/p/i/88-new-rose-gold-and-nude-eyeshadow-palette-18-colour-18-colour-original-imahtzsms5shyhcm.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/flipzon-new-rose-gold-nude-eyeshadow-palette-18-colour-18-colour-88-g/p/itm30683ef3944ab?pid=ESDHTZSMFAAZEVFH&lid=LSTESDHTZSMFAAZEVFH1TOBMV&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_10&otracker=browse&fm=organic&iid=4627f7de-035a-4cdb-985d-dc4541faf473.ESDHTZSMFAAZEVFH.SEARCH&ppt=None&ppn=None&ssid=8000kw57b40000001796357115293&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-04T04:05:15.885335",
+      "quick_analysis": {
+        "quick_score": 72,
+        "top_pros": [
+          "Many shades",
+          "Very low price"
+        ],
+        "top_con": "High fall out risk",
+        "quick_verdict": "Worth checking"
       }
     }
   ]

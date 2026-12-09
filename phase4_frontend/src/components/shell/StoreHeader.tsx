@@ -67,10 +67,10 @@ export default function StoreHeader({ categories }: { categories: string[] }) {
     <header className="sticky top-0 z-40 shadow-sm">
       {/* Blue bar: brand, search, theme toggle */}
       <div className="bg-[#2874f0] text-white dark:bg-[#1c4fa8]">
-        <div className="site-container flex flex-wrap items-center gap-x-6 gap-y-2 py-2.5">
-          <Link href="/" className="flex shrink-0 items-center gap-2">
-            <ShoppingBag className="h-6 w-6" />
-            <span className="leading-none">
+        <div className="site-container flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2 py-2.5 sm:gap-x-6">
+          <Link href="/" className="flex min-w-0 max-w-full flex-1 items-center gap-2 sm:flex-none">
+            <ShoppingBag className="h-6 w-6 shrink-0" />
+            <span className="min-w-0 leading-tight">
               <span className="block text-base font-bold italic tracking-tight sm:text-lg">
                 Flipkart Product Intelligence
               </span>
@@ -80,7 +80,7 @@ export default function StoreHeader({ categories }: { categories: string[] }) {
             </span>
           </Link>
 
-          <form onSubmit={submit} className="order-3 flex w-full min-w-0 flex-1 sm:order-none sm:w-auto sm:max-w-xl">
+          <form onSubmit={submit} className="order-3 flex w-full min-w-0 basis-full sm:order-none sm:w-auto sm:max-w-xl sm:flex-1 sm:basis-auto">
             <div className="flex w-full items-center rounded-sm bg-white text-foreground shadow-sm">
               <input
                 value={query}
@@ -99,7 +99,7 @@ export default function StoreHeader({ categories }: { categories: string[] }) {
             </div>
           </form>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={toggleTheme}
@@ -113,7 +113,7 @@ export default function StoreHeader({ categories }: { categories: string[] }) {
 
         {/* 8-Module Intelligence Navigation Strip */}
         <div className="border-t border-white/15 bg-[#1e5ec9] dark:bg-[#153e85]">
-          <nav className="site-container flex items-center gap-1 overflow-x-auto py-1">
+          <nav className="site-container flex min-w-0 max-w-full items-center gap-1 overflow-x-auto py-1">
             {NAV.map(item => (
               <Link
                 key={item.href}
@@ -136,7 +136,7 @@ export default function StoreHeader({ categories }: { categories: string[] }) {
       {/* Category quick filter strip */}
       {categories.length > 0 && (
         <div className="border-b bg-card">
-          <ul className="site-container flex gap-1 overflow-x-auto">
+          <ul className="site-container flex min-w-0 max-w-full gap-1 overflow-x-auto">
             {categories.map(c => {
               const meta = categoryMeta(c)
               return (

@@ -27,12 +27,12 @@ export default function FreshGrid({ products }: { products: FreshFind[] }) {
   )
 
   return (
-    <div className="bg-card shadow-sm">
-      <div className="flex overflow-x-auto border-b px-2">
+    <div className="min-w-0 max-w-full bg-card shadow-sm">
+      <div className="flex min-w-0 max-w-full overflow-x-auto border-b px-2">
         {tab('all', `All (${products.length})`)}
         {categories.map(c => { const m = categoryMeta(c); return tab(c, m.label, m.icon) })}
       </div>
-      <div className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 [&>*]:bg-card">
+      <div className="grid min-w-0 grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 [&>*]:bg-card">
         {visible.map(p => <FreshFindCard key={p.flipkart_url} product={p} />)}
       </div>
     </div>

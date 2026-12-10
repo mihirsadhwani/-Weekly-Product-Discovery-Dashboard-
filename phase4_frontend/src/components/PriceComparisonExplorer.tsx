@@ -31,7 +31,7 @@ export default function PriceComparisonExplorer({ products }: { products: Opport
         const diff = p.price_change ?? 0
         if (mode === 'dropped') return diff < 0
         if (mode === 'increased') return diff > 0
-        if (mode === 'lowest6w') return (p.price ?? 0) <= (p.lowest_price_6w ?? p.price ?? 0)
+        if (mode === 'lowest6w') return p.price != null && p.lowest_price_6w != null && p.price <= p.lowest_price_6w
         if (mode === 'vfm') return Boolean(p.is_vfm)
         return true
       })
@@ -43,7 +43,7 @@ export default function PriceComparisonExplorer({ products }: { products: Opport
     Category: categoryMeta(p.category).label,
     Previous_Price_INR: p.previous_price,
     Current_Price_INR: p.price,
-    Observed_Reduction_INR: (p.previous_price ?? 0) - (p.price ?? 0),
+    Observed_Reduction_INR: p.previous_price != null && p.price != null ? p.previous_price - p.price : null,
     Observed_Change_Pct: p.price_change_pct,
     First_Observed_Reduction_Date: p.firstObservedDropDate,
     Displayed_MRP_INR: p.original_price,
@@ -60,7 +60,7 @@ export default function PriceComparisonExplorer({ products }: { products: Opport
               Observed Price Movement vs. Displayed MRP Discount (Pehle vs. Aaj)
             </CardTitle>
             <CardDescription>
-              Tracks actual week-over-week price reductions, absolute ₹ change, and first observed date — separated from static MRP discount badges.
+              Tracks price reductions only where independently dated observations exist, absolute ₹ change, and observation date — separated from static MRP discount badges.
             </CardDescription>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -146,9 +146,9 @@ export default function PriceComparisonExplorer({ products }: { products: Opport
               {filtered.map(p => {
                 const meta = categoryMeta(p.category)
                 const mrp = trustedOriginalPrice(p.price, p.original_price, p.discount_percent)
-                const pehle = p.previous_price ?? p.price ?? 0
+                const pehle = p.previous_price
                 const aaj = p.price ?? 0
-                const diff = aaj - pehle
+                const diff = pehle == null ? null : aaj - pehle
                 const diffPct = p.price_change_pct ?? 0
 
                 return (
@@ -161,7 +161,7 @@ export default function PriceComparisonExplorer({ products }: { products: Opport
                         {p.name}
                       </Link>
                       <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                        <span>6W Low: {formatINR(p.lowest_price_6w ?? aaj)}</span>
+                        <span>6W Low: {p.lowest_price_6w == null ? 'Not established' : formatINR(p.lowest_price_6w)}</span>
                         {p.is_vfm && (
                           <span className="inline-flex items-center gap-0.5 font-semibold text-success">
                             <Award className="h-3 w-3" /> VFM {p.vfm_score}
@@ -171,13 +171,13 @@ export default function PriceComparisonExplorer({ products }: { products: Opport
                     </td>
                     <td className="px-3 py-2.5 text-xs text-muted-foreground">{meta.label}</td>
                     <td className="px-3 py-2.5 text-right tabular-nums font-medium text-muted-foreground">
-                      {formatINR(pehle)}
+                      {pehle == null ? 'Not observed' : formatINR(pehle)}
                     </td>
                     <td className="px-3 py-2.5 text-right tabular-nums font-bold text-foreground">
                       {formatINR(aaj)}
                     </td>
                     <td className="px-3 py-2.5 text-right tabular-nums">
-                      {diff < 0 ? (
+                      {diff == null ? <span className="text-xs text-muted-foreground">No prior observation</span> : diff < 0 ? (
                         <Badge variant="success" className="gap-0.5 text-[11px]">
                           <ArrowDownRight className="h-3 w-3" />-{formatINR(Math.abs(diff))} ({Math.abs(diffPct)}%)
                         </Badge>

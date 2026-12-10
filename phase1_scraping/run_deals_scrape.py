@@ -862,9 +862,14 @@ def scrape_deals() -> list[dict]:
     week_start = (today - timedelta(days=today.weekday())).isoformat()
     try:
         from enrich_metrics import backfill_rating_and_reviews, compute_ba_metrics, sanitize_product_pricing
-        for p in balanced:
+        prior_path = out_dir / 'products.json'
+        prior = {}
+        if prior_path.exists():
+            prior = {p.get('flipkart_url'): p for p in json.loads(prior_path.read_text(encoding='utf-8')).get('products', [])}
+        for p in products:
+            p['data_provenance'] = 'observed_listing_v1'
             sanitize_product_pricing(p)
-            backfill_rating_and_reviews(p)
+            backfill_rating_and_reviews(p, prior.get(p.get('flipkart_url')))
         compute_ba_metrics(balanced)
     except Exception as _ba_err:
         print(f'  BA enrichment fallback: {_ba_err}')
@@ -894,6 +899,10 @@ def scrape_deals() -> list[dict]:
                         break
                     if bp.get('flipkart_url') not in seen_hrefs:
                         filled = dict(bp, from_backup=True)
+                        backfill_rating_and_reviews(filled)
+                        filled['is_vfm'] = False
+                        filled['vfm_score'] = 0
+                        filled['price_prediction'] = None
                         balanced.append(filled)
                         seen_hrefs.add(bp['flipkart_url'])
                         added += 1

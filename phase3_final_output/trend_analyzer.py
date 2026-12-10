@@ -49,21 +49,22 @@ def analyze_trends(output_dir='output'):
         except Exception:
             pass
 
+    # Only compare independently observed, dated snapshots; never use a legacy backup as history.
+    current_products = [p for p in current_products if p.get('data_provenance') == 'observed_listing_v1' and not p.get('from_backup')]
+    pool_products = [p for p in pool_products if p.get('data_provenance') == 'observed_listing_v1' and not p.get('from_backup')]
     last_week_products = []
-    for candidate_name in ('products_previous.json', 'deals_backup.json'):
-        backup_file = os.path.join(output_dir, candidate_name)
-        if os.path.exists(backup_file):
-            try:
-                with open(backup_file, 'r', encoding='utf-8') as f:
-                    loaded = json.load(f).get('products', [])
-                    if len(loaded) >= 20:
-                        last_week_products = loaded
-                        break
-            except Exception:
-                continue
-
-    # Valid history = previous file has enough real data to compare against
-    has_valid_history = bool(last_week_products) and len(last_week_products) >= 20
+    backup_file = os.path.join(output_dir, 'products_previous.json')
+    if os.path.exists(backup_file):
+        try:
+            with open(backup_file, 'r', encoding='utf-8') as f:
+                loaded = json.load(f).get('products', [])
+            current_dates = [str(p.get('scraped_at') or '')[:10] for p in current_products if p.get('scraped_at')]
+            if current_dates:
+                last_week_products = [p for p in loaded if p.get('data_provenance') == 'observed_listing_v1'
+                    and not p.get('from_backup') and p.get('scraped_at') and str(p['scraped_at'])[:10] < min(current_dates)]
+        except (OSError, ValueError, TypeError):
+            pass
+    has_valid_history = len(last_week_products) >= 20 and len(current_products) >= 20
 
     # ── Hot Categories ─────────────────────────────────────────────────────────
     current_counts = Counter(p.get('category', 'Other') for p in pool_products)
@@ -187,6 +188,7 @@ def analyze_trends(output_dir='output'):
         'price_movements':      price_movements,
         'best_deal':            best_deal,
         'has_history':          has_valid_history,
+        'history_provenance':   'observed_listing_v1',
         'week_number':          week_number,
         'generated_at':         datetime.now().isoformat(),
     }

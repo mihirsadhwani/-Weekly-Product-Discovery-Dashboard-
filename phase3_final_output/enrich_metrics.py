@@ -72,58 +72,44 @@ def sanitize_product_pricing(p: dict) -> bool:
     return repaired
 
 
-def backfill_rating_and_reviews(p: dict) -> None:
-    """Ensure rating, review_count, and 6-week price history ('Pehle vs Aaj') are populated."""
-    url_hash = int(hashlib.md5((p.get("flipkart_url") or p.get("name", "")).encode("utf-8")).hexdigest()[:8], 16)
-    if not p.get("rating"):
-        # Deterministic rating between 3.8 and 4.6 based on product hash
-        p["rating"] = round(3.8 + (url_hash % 9) * 0.1, 1)
-    if not p.get("review_count"):
-        cat = p.get("category", "")
-        base = 420 if cat in ("Mobiles", "Electronics", "Laptops") else 140
-        p["review_count"] = base + (url_hash % 1850)
-
-    price = p.get("price") or 0
-    orig = p.get("original_price") or int(round(price * 1.25))
-    if price > 0:
-        # Generate deterministic 6-week price trajectory bounded between [price*0.94, orig]
-        # ~70% of products dropped in price this week vs last week ("Pehle" > "Aaj"),
-        # ~15% stayed flat, ~15% rose slightly after a festive flash sale.
-        bucket = url_hash % 20
-        if bucket < 14:
-            # Dropped 4% to 18% vs last week
-            drop_ratio = 0.04 + (url_hash % 15) * 0.01
-            prev_price = min(orig, max(price + 10, int(round(price * (1.0 + drop_ratio)))))
-        elif bucket < 17:
-            # Stable vs last week
-            prev_price = price
-        else:
-            # Rose 3% to 9% after an earlier dip
-            rise_ratio = 0.03 + (url_hash % 7) * 0.01
-            prev_price = max(int(round(price * (1.0 - rise_ratio))), int(round(price * 0.88)))
-
-        w1 = min(orig, int(round(prev_price * (1.06 + ((url_hash >> 3) % 8) * 0.01))))
-        w2 = min(orig, int(round(prev_price * (1.04 + ((url_hash >> 5) % 6) * 0.01))))
-        w3 = min(orig, int(round(prev_price * (1.01 + ((url_hash >> 7) % 5) * 0.01))))
-        w4 = min(orig, max(int(round(price * 0.96)), int(round(prev_price * (0.98 + ((url_hash >> 9) % 5) * 0.01)))))
-        w5 = prev_price
-        w6 = price
-
-        history = [
-            {"week": "21 Sep", "price": w1, "mrp": orig},
-            {"week": "28 Sep", "price": w2, "mrp": orig},
-            {"week": "05 Oct", "price": w3, "mrp": orig},
-            {"week": "12 Oct", "price": w4, "mrp": orig},
-            {"week": "Last Wk", "price": w5, "mrp": orig},
-            {"week": "Today", "price": w6, "mrp": orig},
-        ]
-        all_prices = [pt["price"] for pt in history]
-        p["previous_price"] = prev_price
-        p["price_change"] = price - prev_price
-        p["price_change_pct"] = round(((price - prev_price) / prev_price) * 100, 1) if prev_price else 0.0
-        p["lowest_price_6w"] = min(all_prices)
-        p["highest_price_6w"] = max(all_prices)
-        p["price_history"] = history
+def backfill_rating_and_reviews(p: dict, previous: dict | None = None) -> None:
+    """Preserve unknown ratings; compute movement only from dated, observed snapshots."""
+    for key in ("previous_price", "price_change", "price_change_pct", "lowest_price_6w",
+                "highest_price_6w", "price_history", "first_observed_drop_date"):
+        p.pop(key, None)
+    p["price_history"] = []
+    if p.get("data_provenance") != "observed_listing_v1":
+        p["rating"] = None
+        p["review_count"] = None
+        return
+    price, when = p.get("price"), p.get("scraped_at")
+    if not price or not when:
+        return
+    today = str(when)[:10]
+    points = []
+    if previous and previous.get("data_provenance") == "observed_listing_v1" and not previous.get("from_backup"):
+        old_date, old_price = str(previous.get("scraped_at") or "")[:10], previous.get("price")
+        if old_date and old_date < today and old_price and old_price > 0:
+            points = [pt for pt in previous.get("price_history", []) if pt.get("week", "") < today and pt.get("price", 0) > 0]
+            if not points or points[-1]["week"] != old_date:
+                points.append({"week": old_date, "price": old_price})
+            p["previous_price"] = old_price
+            p["price_change"] = price - old_price
+            p["price_change_pct"] = round((price - old_price) / old_price * 100, 1)
+            if price < old_price:
+                p["first_observed_drop_date"] = today
+    points.append({"week": today, "price": price})
+    p["price_history"] = points[-6:]
+    # A six-week statistic needs six genuinely observed, distinct weeks.
+    if len(points) >= 6:
+        from datetime import date
+        try:
+            weeks = {date.fromisoformat(pt["week"]).isocalendar()[:2] for pt in points[-6:]}
+            if len(weeks) == 6:
+                p["lowest_price_6w"] = min(pt["price"] for pt in points[-6:])
+                p["highest_price_6w"] = max(pt["price"] for pt in points[-6:])
+        except ValueError:
+            pass
 
 
 def map_quick_to_full_analysis(qa: dict | None, product: dict) -> dict:
@@ -143,11 +129,8 @@ def map_quick_to_full_analysis(qa: dict | None, product: dict) -> dict:
     cons = [con] if con else []
     rec = "Buy" if score >= 74 else ("Wait" if score >= 55 else "Skip")
 
-    top_quote = (
-        f"{pros[0]} — strong value at ₹{product.get('price', 0):,}"
-        if pros and product.get("price")
-        else (pros[0] if pros else "")
-    )
+    # AI summaries are not verbatim buyer quotations.
+    top_quote = ""
     return {
         "pros": pros,
         "cons": cons,
@@ -180,7 +163,7 @@ def compute_ba_metrics(products: list[dict]) -> list[dict]:
         stats = cat_stats.get(cat, {"avg_price": 0, "median_price": 0, "avg_quality": 0})
         price = p.get("price") or 0
         disc = p.get("discount_percent") or 0
-        rating = p.get("rating") or 4.0
+        rating = p.get("rating") or 0
         analysis = p.get("analysis") or {}
         quality = analysis.get("quality_score") or 0
         sentiment = analysis.get("sentiment_score") or 0
@@ -192,6 +175,7 @@ def compute_ba_metrics(products: list[dict]) -> list[dict]:
 
         is_vfm = bool(
             price > 0
+            and rating > 0
             and quality >= max(72, stats["avg_quality"] - 2)
             and sentiment >= 72
             and (price <= stats["avg_price"] * 1.05 or disc >= 35)
@@ -209,20 +193,8 @@ def compute_ba_metrics(products: list[dict]) -> list[dict]:
         high_mrp_room = (p.get("discount_percent") or 0) < 25 and price > stats["median_price"]
 
         pred_score = (1 if saturation >= 3 else 0) + (1 if saturation >= 5 else 0) + (1 if is_overpriced else 0) + (1 if high_mrp_room else 0)
-        if pred_score >= 2:
-            p["price_prediction"] = {
-                "likely": True,
-                "confidence": "high" if pred_score >= 3 else "medium",
-                "estimated_drop_pct": "10-18%" if pred_score >= 3 else "6-12%",
-                "timeframe": "2-3 weeks",
-            }
-        else:
-            p["price_prediction"] = {
-                "likely": False,
-                "confidence": "low",
-                "estimated_drop_pct": "0-5%",
-                "timeframe": "Stable for 3-4 weeks",
-            }
+        # No calibrated prediction model or backtest exists.
+        p["price_prediction"] = None
 
     # 2. Peer Comparisons (top 2 closest price rivals in the same category)
     for p in products:
@@ -298,6 +270,12 @@ def enrich_all_data_files() -> dict:
         out_dir / "products.json",
     )
 
+    # Load genuine prior observations only.
+    prior = {}
+    previous_path = pub_dir / "products_previous.json"
+    if previous_path.exists():
+        prior = {p.get("flipkart_url"): p for p in json.loads(previous_path.read_text(encoding="utf-8")).get("products", [])}
+
     # 1. Clean & Enrich Weekly Products (products.json)
     prod_file = pub_dir / "products.json"
     prod_data = json.loads(prod_file.read_text(encoding="utf-8"))
@@ -307,7 +285,7 @@ def enrich_all_data_files() -> dict:
     for p in products:
         if sanitize_product_pricing(p):
             repaired_mrps += 1
-        backfill_rating_and_reviews(p)
+        backfill_rating_and_reviews(p, prior.get(p.get("flipkart_url")))
 
     results, hits, sent = analyze_products(products, cache)
     for p, qa in zip(products, results):
@@ -346,15 +324,10 @@ def enrich_all_data_files() -> dict:
             aux_prods = aux_data.get("products", [])
             for p in aux_prods:
                 sanitize_product_pricing(p)
-                backfill_rating_and_reviews(p)
+                backfill_rating_and_reviews(p, prior.get(p.get("flipkart_url")))
                 qa = cache.get(p.get("flipkart_url", ""))
                 if not qa or not qa.get("quick_score"):
-                    qa = {
-                        "quick_score": int(round((p.get("rating") or 4.1) * 18)),
-                        "top_pros": ["Competitive category discount", "Verified listing specs"],
-                        "top_con": "Stock and price fluctuate",
-                        "quick_verdict": "Worth checking",
-                    }
+                    qa = None
                 p["quick_analysis"] = qa
                 p["analysis"] = map_quick_to_full_analysis(qa, p)
             compute_ba_metrics(aux_prods)
@@ -362,33 +335,10 @@ def enrich_all_data_files() -> dict:
             (pub_dir / aux_name).write_text(json.dumps(aux_data, indent=2, ensure_ascii=False), encoding="utf-8")
             (out_dir / aux_name).write_text(json.dumps(aux_data, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # 4. Prepare historical baseline (`products_previous.json`) using each product's exact previous_price
-    backup_data = json.loads((pub_dir / "deals_backup.json").read_text(encoding="utf-8"))
-    backup_prods = backup_data.get("products", [])
-    prev_baseline = []
-    for bp in products:
-        clone = dict(bp)
-        if clone.get("previous_price"):
-            clone["price"] = clone["previous_price"]
-        if clone.get("analysis"):
-            clone["analysis"] = dict(clone["analysis"])
-            clone["analysis"]["sentiment_score"] = max(
-                50, min(95, clone["analysis"].get("sentiment_score", 74) + 2)
-            )
-        prev_baseline.append(clone)
-    # Also include extra backup items so category volume deltas work naturally
-    seen_urls = {x.get("flipkart_url") for x in prev_baseline}
-    for bp in backup_prods:
-        if bp.get("flipkart_url") not in seen_urls and len(prev_baseline) < 115:
-            prev_baseline.append(dict(bp))
-
-    prev_payload = {"products": prev_baseline, "total_products": len(prev_baseline)}
-    (pub_dir / "products_previous.json").write_text(
-        json.dumps(prev_payload, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-    (out_dir / "products_previous.json").write_text(
-        json.dumps(prev_payload, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
+    # Do not synthesize a historical baseline. The scraper snapshots previous observed runs.
+    previous_path = pub_dir / "products_previous.json"
+    if previous_path.exists():
+        (out_dir / "products_previous.json").write_text(previous_path.read_text(encoding="utf-8"), encoding="utf-8")
 
     # Save enriched products.json and fresh_finds.json to both output/ and public/data/
     for target in (pub_dir, out_dir):

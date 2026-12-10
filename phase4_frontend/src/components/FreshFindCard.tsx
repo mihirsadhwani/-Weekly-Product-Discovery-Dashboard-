@@ -9,7 +9,7 @@ export default function FreshFindCard({ product }: { product: FreshFind }) {
   const scored = !!qa && qa.quick_score > 0
 
   return (
-    <div className="group relative flex flex-col bg-card p-4 transition-shadow hover:z-10 hover:shadow-[0_4px_16px_rgba(0,0,0,0.15)]">
+    <div className="group relative flex min-w-0 flex-col bg-card p-4 transition-shadow hover:z-10 hover:shadow-[0_4px_16px_rgba(0,0,0,0.15)]">
       <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-sm bg-[#ffe500] px-1.5 py-0.5 text-[11px] font-bold text-gray-900">
         <Zap className="h-3 w-3" /> NEW
       </span>
@@ -25,7 +25,7 @@ export default function FreshFindCard({ product }: { product: FreshFind }) {
 
       <div className="mt-3 flex flex-1 flex-col gap-1.5">
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><meta.icon className="h-3 w-3" />{meta.label}</p>
-        <p className="line-clamp-2 text-sm font-medium leading-snug">{product.name}</p>
+        <p className="line-clamp-2 break-words text-sm font-medium leading-snug">{product.name}</p>
 
         {qa && (scored || qa.quick_verdict === 'Worth checking') && (
           <div className="flex items-center gap-2 text-xs">

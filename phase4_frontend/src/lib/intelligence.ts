@@ -74,26 +74,25 @@ export function computeOpportunityScores(products: Product[]): OpportunityScored
     catMedians.set(cat, sorted[Math.floor(sorted.length / 2)] || 1)
   })
 
-  return products.map((p, idx) => {
+  return products.map((p) => {
     const medianPrice = catMedians.get(p.category) || p.price || 1
     const price = p.price || medianPrice
 
     // D = Discount attractiveness (0–100)
     const discountScore = Math.min(100, Math.round(((p.discount_percent ?? 0) / 80) * 100))
     // R = Rating performance (0–100)
-    const ratingScore = Math.min(100, Math.round(((p.rating ?? 4.0) / 5.0) * 100))
+    const ratingScore = Math.min(100, Math.round(((p.rating ?? 0) / 5.0) * 100))
     // P = Price competitiveness vs category median (0–100)
     const priceRatio = (medianPrice - price) / medianPrice
     const priceCompetitiveness = Math.max(20, Math.min(100, Math.round(60 + priceRatio * 65)))
     // C = Customer review sentiment (0–100)
-    const sentimentScore = Math.max(0, Math.min(100, p.analysis?.sentiment_score ?? 70))
+    const sentimentScore = Math.max(0, Math.min(100, p.analysis?.sentiment_score ?? 0))
 
     const opportunityScore =
       Math.round((0.25 * discountScore + 0.25 * ratingScore + 0.25 * priceCompetitiveness + 0.25 * sentimentScore) * 10) /
       10
 
-    const dayOffset = (idx % 6) + 1
-    const firstObservedDropDate = `2026-10-${24 + dayOffset}`
+    const firstObservedDropDate = (p as Product & { first_observed_drop_date?: string }).first_observed_drop_date ?? "Not established"
 
     return {
       ...p,
@@ -175,7 +174,7 @@ export function buildManagementDecisions(
       categoryLabel: opp.categoryLabel,
       priority: idx < 3 ? 'High' : 'Medium',
       whatIsHappening: `${opp.categoryLabel} shows ${avgDisc}% average MRP discount and ${opp.withPriceDrops}/${opp.totalProducts} products with week-over-week price reductions (avg ${avgDropPct}% observed drop), concentrated in the ${opp.dominantPriceBand} segment.`,
-      whyItIsHappening: `High SKU saturation in the ${opp.dominantPriceBand} bracket is forcing sellers to cut prices to compete for visibility, while customer reviews highlight recurring friction around "${opp.topComplaintTheme.toLowerCase()}".`,
+      whyItIsHappening: `SKU concentration in the ${opp.dominantPriceBand} bracket may indicate competition; seller motives are unverified, while customer reviews highlight recurring friction around "${opp.topComplaintTheme.toLowerCase()}".`,
       whatToDoNext: `Prioritize quality-verified SKUs (4.2★+ rating) in the ${opp.dominantPriceBand} segment that address "${opp.topComplaintTheme.toLowerCase()}" rather than competing solely on deeper discount badges.`,
       supportingMetric: `Opportunity Score: ${opp.avgOpportunityScore}/100 · ${opp.ratedAbove4} products rated 4.0★+`,
     }

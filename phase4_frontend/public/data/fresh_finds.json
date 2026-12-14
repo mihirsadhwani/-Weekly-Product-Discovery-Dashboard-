@@ -1,39 +1,22 @@
 {
-  "date": "2026-12-13T16:24:34Z",
-  "total_products": 20,
+  "date": "2026-12-14T18:31:44Z",
+  "total_products": 40,
   "products": [
     {
       "name": "Apple iPhone 17 (Black, 256 GB)",
       "price": 89100,
       "category": "Electronics",
       "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/2/p/o/-original-imahqvad9pbyujab.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/apple-iphone-17-black-256-gb/p/itmc61b40459dd98?pid=MOBHQV9YCUG4ZQZK&lid=LSTMOBHQV9YCUG4ZQZKUTWGGY&marketplace=FLIPKART&store=tyy%2F4io&spotlightTagId=default_BestsellerId_tyy%2F4io&srno=b_1_1&otracker=browse&fm=organic&iid=06de31e5-4110-46a5-bfe6-5ea7ced43bd2.MOBHQV9YCUG4ZQZK.SEARCH&ppt=None&ppn=None&ssid=n1ufukhp6o0000001797178952505&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:32.863406",
+      "flipkart_url": "https://www.flipkart.com/apple-iphone-17-black-256-gb/p/itmc61b40459dd98?pid=MOBHQV9YCUG4ZQZK&lid=LSTMOBHQV9YCUG4ZQZKIDTZAG&marketplace=FLIPKART&store=tyy%2F4io&spotlightTagId=default_BestsellerId_tyy%2F4io&srno=b_1_1&otracker=browse&fm=organic&iid=409dc5f0-cfc2-493f-9636-cf7b5a040dca.MOBHQV9YCUG4ZQZK.SEARCH&ppt=None&ppn=None&ssid=xa58gqqf1s0000001797272831053&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:11.578667",
       "quick_analysis": {
         "quick_score": 92,
         "top_pros": [
-          "Latest Apple model",
-          "Spacious 256 GB storage"
+          "Latest Apple flagship model",
+          "Reliable 256 GB storage"
         ],
-        "top_con": "High price point",
+        "top_con": "Very high price tag",
         "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Ai+ Pulse 2 FE (Blue, 64 GB)",
-      "price": 10999,
-      "category": "Electronics",
-      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/q/3/p/-original-imahrnf5gazs8wye.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/ai-pulse-2-fe-blue-64-gb/p/itm53496a1ee974d?pid=MOBHQZVX9JGVG3XF&lid=LSTMOBHQZVX9JGVG3XFDPT9GC&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_2&otracker=browse&fm=organic&iid=06de31e5-4110-46a5-bfe6-5ea7ced43bd2.MOBHQZVX9JGVG3XF.SEARCH&ppt=None&ppn=None&ssid=n1ufukhp6o0000001797178952505&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:32.863543",
-      "quick_analysis": {
-        "quick_score": 55,
-        "top_pros": [
-          "Affordable budget option",
-          "Decent discount available"
-        ],
-        "top_con": "Limited internal storage",
-        "quick_verdict": "Wait for more data"
       }
     },
     {
@@ -41,15 +24,15 @@
       "price": 799,
       "category": "Electronics",
       "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/n/s/o/stealth-stealth-jmax-original-imahsnv6mwsxzzcp.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/jmax-bullet/p/itmc7fe4818285b6?pid=MOBHSNV6UXHMC2CC&lid=LSTMOBHSNV6UXHMC2CCQBQI8F&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_3&otracker=browse&fm=organic&iid=06de31e5-4110-46a5-bfe6-5ea7ced43bd2.MOBHSNV6UXHMC2CC.SEARCH&ppt=None&ppn=None&ssid=n1ufukhp6o0000001797178952505&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:32.863673",
+      "flipkart_url": "https://www.flipkart.com/jmax-bullet/p/itmc7fe4818285b6?pid=MOBHSNV6UXHMC2CC&lid=LSTMOBHSNV6UXHMC2CCQBQI8F&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_2&otracker=browse&fm=organic&iid=409dc5f0-cfc2-493f-9636-cf7b5a040dca.MOBHSNV6UXHMC2CC.SEARCH&ppt=None&ppn=None&ssid=xa58gqqf1s0000001797272831053&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:11.578756",
       "quick_analysis": {
         "quick_score": 40,
         "top_pros": [
           "Extremely low price",
           "Basic calling functionality"
         ],
-        "top_con": "Very limited features",
+        "top_con": "Very limited feature set",
         "quick_verdict": "Wait for more data"
       }
     },
@@ -58,15 +41,32 @@
       "price": 14999,
       "category": "Electronics",
       "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/w/f/o/-original-imahrgb9p4nnnhhp.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/mivi-one-5g-burgundy-128-gb/p/itmf3acec783389c?pid=MOBHR3ZPEU2KNXSH&lid=LSTMOBHR3ZPEU2KNXSHB0YSJV&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_4&otracker=browse&fm=organic&iid=06de31e5-4110-46a5-bfe6-5ea7ced43bd2.MOBHR3ZPEU2KNXSH.SEARCH&ppt=None&ppn=None&ssid=n1ufukhp6o0000001797178952505&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:32.863789",
+      "flipkart_url": "https://www.flipkart.com/mivi-one-5g-burgundy-128-gb/p/itmf3acec783389c?pid=MOBHR3ZPEU2KNXSH&lid=LSTMOBHR3ZPEU2KNXSHB0YSJV&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_3&otracker=browse&fm=organic&iid=409dc5f0-cfc2-493f-9636-cf7b5a040dca.MOBHR3ZPEU2KNXSH.SEARCH&ppt=None&ppn=None&ssid=xa58gqqf1s0000001797272831053&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:11.578830",
       "quick_analysis": {
-        "quick_score": 68,
+        "quick_score": 65,
         "top_pros": [
-          "5G connectivity supported",
-          "Good storage capacity"
+          "Affordable 5G connectivity",
+          "Decent storage variants"
         ],
-        "top_con": "Low base RAM",
+        "top_con": "Low base RAM capacity",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Ai+ Pulse 2 FE (Blue, 64 GB)",
+      "price": 10999,
+      "category": "Electronics",
+      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/q/3/p/-original-imahrnf5gazs8wye.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/ai-pulse-2-fe-blue-64-gb/p/itm53496a1ee974d?pid=MOBHQZVX9JGVG3XF&lid=LSTMOBHQZVX9JGVG3XFDPT9GC&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_4&otracker=browse&fm=organic&iid=409dc5f0-cfc2-493f-9636-cf7b5a040dca.MOBHQZVX9JGVG3XF.SEARCH&ppt=None&ppn=None&ssid=xa58gqqf1s0000001797272831053&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:11.578902",
+      "quick_analysis": {
+        "quick_score": 55,
+        "top_pros": [
+          "Budget friendly price",
+          "Decent discount available"
+        ],
+        "top_con": "Low storage capacity",
         "quick_verdict": "Wait for more data"
       }
     },
@@ -75,15 +75,15 @@
       "price": 1190,
       "category": "Electronics",
       "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/0/o/a/a29-a29-g-five-original-imahr5axkfrevwhk.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/g-five-a29/p/itm9f9a0d31cfd1c?pid=MOBHR5AXUYYYG8YA&lid=LSTMOBHR5AXUYYYG8YAEEFXOX&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_5&otracker=browse&fm=organic&iid=06de31e5-4110-46a5-bfe6-5ea7ced43bd2.MOBHR5AXUYYYG8YA.SEARCH&ppt=None&ppn=None&ssid=n1ufukhp6o0000001797178952505&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:32.863903",
+      "flipkart_url": "https://www.flipkart.com/g-five-a29/p/itm9f9a0d31cfd1c?pid=MOBHR5AXUYYYG8YA&lid=LSTMOBHR5AXUYYYG8YAEEFXOX&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_5&otracker=browse&fm=organic&iid=409dc5f0-cfc2-493f-9636-cf7b5a040dca.MOBHR5AXUYYYG8YA.SEARCH&ppt=None&ppn=None&ssid=xa58gqqf1s0000001797272831053&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:11.578974",
       "quick_analysis": {
-        "quick_score": 38,
+        "quick_score": 42,
         "top_pros": [
-          "Very cheap price",
-          "Simple basic phone"
+          "Very cheap feature phone",
+          "Compact and simple design"
         ],
-        "top_con": "Outdated specifications",
+        "top_con": "Extremely basic specifications",
         "quick_verdict": "Wait for more data"
       }
     },
@@ -92,254 +92,594 @@
       "price": 15999,
       "category": "Electronics",
       "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/b/b/m/-original-imahrme5gqrntdzv.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/hmd-vibe2-pro-5g-aqua-green-128-gb/p/itmd425c7e495e6d?pid=MOBHQZZ85MVV5GMX&lid=LSTMOBHQZZ85MVV5GMXKFFOT7&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_6&otracker=browse&fm=organic&iid=06de31e5-4110-46a5-bfe6-5ea7ced43bd2.MOBHQZZ85MVV5GMX.SEARCH&ppt=None&ppn=None&ssid=n1ufukhp6o0000001797178952505&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:32.864007",
+      "flipkart_url": "https://www.flipkart.com/hmd-vibe2-pro-5g-aqua-green-128-gb/p/itmd425c7e495e6d?pid=MOBHQZZ85MVV5GMX&lid=LSTMOBHQZZ85MVV5GMXKFFOT7&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_6&otracker=browse&fm=organic&iid=409dc5f0-cfc2-493f-9636-cf7b5a040dca.MOBHQZZ85MVV5GMX.SEARCH&ppt=None&ppn=None&ssid=xa58gqqf1s0000001797272831053&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:11.579043",
+      "quick_analysis": {
+        "quick_score": 70,
+        "top_pros": [
+          "Good 5G performance",
+          "Substantial discount offered"
+        ],
+        "top_con": "Lesser known brand choice",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "KARBONN K50 Pro",
+      "price": 1853,
+      "category": "Electronics",
+      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/v/i/d/k50-pro-k50-pro-karbonn-original-imahtqgymmuhbxby.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/karbonn-k50-pro/p/itm8c2e6f3a23fd5?pid=MOBHTQGYK8YRYKFP&lid=LSTMOBHTQGYK8YRYKFPGYOBPI&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_7&otracker=browse&fm=organic&iid=409dc5f0-cfc2-493f-9636-cf7b5a040dca.MOBHTQGYK8YRYKFP.SEARCH&ppt=None&ppn=None&ssid=xa58gqqf1s0000001797272831053&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:11.579110",
+      "quick_analysis": {
+        "quick_score": 45,
+        "top_pros": [
+          "Affordable entry cost",
+          "Simple everyday use"
+        ],
+        "top_con": "Outdated technology standards",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "MTR M 25+",
+      "price": 6900,
+      "category": "Electronics",
+      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/3/3/r/m-25-m-25-mtr-original-imahr3c8qh6pxjgn.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/mtr-m-25/p/itm30f30219258c1?pid=MOBHR3C8TJUV8E95&lid=LSTMOBHR3C8TJUV8E95OMDJBS&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_8&otracker=browse&fm=organic&iid=409dc5f0-cfc2-493f-9636-cf7b5a040dca.MOBHR3C8TJUV8E95.SEARCH&ppt=None&ppn=None&ssid=xa58gqqf1s0000001797272831053&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:11.579200",
+      "quick_analysis": {
+        "quick_score": 50,
+        "top_pros": [
+          "Moderate pricing structure",
+          "Easy installment options"
+        ],
+        "top_con": "Unproven market reputation",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "ringme S 180 (Orange, 32 GB)",
+      "price": 8800,
+      "category": "Electronics",
+      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/g/0/t/bold-s180-bold-s180-ringme-original-imahsfwavudypzpu.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/ringme-s-180-orange-32-gb/p/itmdff0b1e6d0027?pid=MOBHST8NUZMWCWDH&lid=LSTMOBHST8NUZMWCWDH8SBEYL&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_9&otracker=browse&fm=organic&iid=409dc5f0-cfc2-493f-9636-cf7b5a040dca.MOBHST8NUZMWCWDH.SEARCH&ppt=None&ppn=None&ssid=xa58gqqf1s0000001797272831053&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:11.579266",
+      "quick_analysis": {
+        "quick_score": 58,
+        "top_pros": [
+          "Adequate RAM amount",
+          "Decent internal storage"
+        ],
+        "top_con": "Niche brand preference",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "vivo T5 Pro 5G (Glacier Blue, 128 GB)",
+      "price": 36999,
+      "category": "Electronics",
+      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/r/a/7/-original-imahrfgggqk9mgkn.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/vivo-t5-pro-5g-glacier-blue-128-gb/p/itma21e2e09d4493?pid=MOBHR8KHZE5GBZYN&lid=LSTMOBHR8KHZE5GBZYNEYE1XX&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_10&otracker=browse&fm=organic&iid=409dc5f0-cfc2-493f-9636-cf7b5a040dca.MOBHR8KHZE5GBZYN.SEARCH&ppt=None&ppn=None&ssid=xa58gqqf1s0000001797272831053&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:11.579335",
+      "quick_analysis": {
+        "quick_score": 85,
+        "top_pros": [
+          "Strong performance specs",
+          "Attractive premium design"
+        ],
+        "top_con": "Expensive price point",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Men Solid Crew Neck Cotton Blend White T-Shirt",
+      "price": 170,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/t-shirt/8/n/a/m-white-plain-grasp-resized-original-imahchgchszjmxrp.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/crystalsoft-solid-men-crew-neck-white-t-shirt/p/itmd582ed69cb83a?pid=TSHHJFYAVYDY7BRK&lid=LSTTSHHJFYAVYDY7BRKPTATW1&marketplace=FLIPKART&store=clo&srno=b_1_1&otracker=browse&fm=organic&iid=43d433c0-1b37-4087-a8e1-d74d77eec1ec.TSHHJFYAVYDY7BRK.SEARCH&ppt=None&ppn=None&ssid=1bp1tgw1e80000001797272834834&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:15.599032",
+      "quick_analysis": {
+        "quick_score": 75,
+        "top_pros": [
+          "Classic white color",
+          "Comfortable cotton blend"
+        ],
+        "top_con": "Prone to easy staining",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Solid Women Rain Suit",
+      "price": 239,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/raincoat/z/f/y/l-women-raincoat42-fashionon-original-imahpur55sw86yzh.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/fasnionon-solid-women-rain-suit/p/itm01486449a4a8a?pid=RNCHTY97DVRVYS36&lid=LSTRNCHTY97DVRVYS36FSDMVG&marketplace=FLIPKART&store=clo&srno=b_1_2&otracker=browse&fm=organic&iid=43d433c0-1b37-4087-a8e1-d74d77eec1ec.RNCHTY97DVRVYS36.SEARCH&ppt=None&ppn=None&ssid=1bp1tgw1e80000001797272834834&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:15.599297",
+      "quick_analysis": {
+        "quick_score": 68,
+        "top_pros": [
+          "Very affordable price",
+          "Essential monsoon protection"
+        ],
+        "top_con": "Unclear material durability",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Solid/Plain, Embellished Daily Wear Silk Blend Saree",
+      "price": 495,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/sari/b/e/1/free-mahi6-black-ag-export-unstitched-original-imahty8tsrh37nya.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/ps-closet-solid-plain-embellished-daily-wear-silk-blend-saree/p/itm021303025df11?pid=SARHTY9YAS6XHJDR&lid=LSTSARHTY9YAS6XHJDRWS0WZC&marketplace=FLIPKART&store=clo&srno=b_1_3&otracker=browse&fm=organic&iid=43d433c0-1b37-4087-a8e1-d74d77eec1ec.SARHTY9YAS6XHJDR.SEARCH&ppt=None&ppn=None&ssid=1bp1tgw1e80000001797272834834&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:15.599429",
+      "quick_analysis": {
+        "quick_score": 70,
+        "top_pros": [
+          "Traditional silk blend",
+          "Daily wear friendly"
+        ],
+        "top_con": "Dry clean only requirement",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Girls Maxi/Full Length Casual Dress",
+      "price": 298,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/kids-dress/8/n/a/1-2-years-42590231-kalini-original-imahqfy2vwnmuytj.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/dstyle-girls-maxi-full-length-casual-dress/p/itm193aa2c43b168?pid=KDEHTY7UNJZKNYWX&lid=LSTKDEHTY7UNJZKNYWX01BLIA&marketplace=FLIPKART&store=clo&srno=b_1_4&otracker=browse&fm=organic&iid=43d433c0-1b37-4087-a8e1-d74d77eec1ec.KDEHTY7UNJZKNYWX.SEARCH&ppt=None&ppn=None&ssid=1bp1tgw1e80000001797272834834&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:15.599542",
       "quick_analysis": {
         "quick_score": 72,
         "top_pros": [
-          "Solid 5G performance",
-          "Attractive color option"
+          "Wide age range",
+          "Attractive maxi design"
         ],
-        "top_con": "Brand recognition concerns",
+        "top_con": "Fabric quality unknown",
         "quick_verdict": "Worth checking"
       }
     },
     {
-      "name": "itel ACE 3SS",
-      "price": 1099,
-      "category": "Electronics",
-      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/t/e/0/ace-3-heera-ace-3-heera-itel-original-imahr472yyr4kghf.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/itel-ace-3ss/p/itm54950b6b661a0?pid=MOBHR482VYWZ8GMQ&lid=LSTMOBHR482VYWZ8GMQZNKG9R&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_7&otracker=browse&fm=organic&iid=06de31e5-4110-46a5-bfe6-5ea7ced43bd2.MOBHR482VYWZ8GMQ.SEARCH&ppt=None&ppn=None&ssid=n1ufukhp6o0000001797178952505&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:32.864121",
+      "name": "Sleepwear Set Self Design Black, Red, Maroon Lingerie S...",
+      "price": 160,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lingerie-set/k/6/e/32-3ntop-honeymoon-wear-sprintx-original-imahsqk9ypjzhz9j.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/sprintx-lingerie-set/p/itmdf1bb2ddf9fc4?pid=LINHSQK9HBHZPFHG&lid=LSTLINHSQK9HBHZPFHGM4LRWP&marketplace=FLIPKART&store=clo&srno=b_1_5&otracker=browse&fm=organic&iid=43d433c0-1b37-4087-a8e1-d74d77eec1ec.LINHSQK9HBHZPFHG.SEARCH&ppt=None&ppn=None&ssid=1bp1tgw1e80000001797272834834&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:15.599624",
       "quick_analysis": {
-        "quick_score": 42,
+        "quick_score": 65,
         "top_pros": [
-          "Very budget friendly",
-          "Simple feature phone"
+          "Attractive color options",
+          "Soft sleepwear design"
         ],
-        "top_con": "Basic functionality only",
+        "top_con": "Limited size availability",
         "quick_verdict": "Wait for more data"
       }
     },
     {
-      "name": "vivo T5 Lite 44W 5G (Wave Blue, 64 GB)",
-      "price": 17999,
-      "category": "Electronics",
-      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/j/b/6/-original-imahrfe8evh9wvzp.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/vivo-t5-lite-44w-5g-wave-blue-64-gb/p/itm5420c578ec2df?pid=MOBHQSFFCMZN6GBC&lid=LSTMOBHQSFFCMZN6GBCPWZJQM&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_8&otracker=browse&fm=organic&iid=06de31e5-4110-46a5-bfe6-5ea7ced43bd2.MOBHQSFFCMZN6GBC.SEARCH&ppt=None&ppn=None&ssid=n1ufukhp6o0000001797178952505&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:32.864230",
+      "name": "Solid Women Rain Suit",
+      "price": 309,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/raincoat/f/r/l/xl-op-women-raincoat71-fashionon-original-imahpur5ywwzgtg7.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/fasnionon-solid-women-rain-suit/p/itm35b5af5d842cd?pid=RNCHTY97NH37Q8QZ&lid=LSTRNCHTY97NH37Q8QZZ6CK1P&marketplace=FLIPKART&store=clo&srno=b_1_6&otracker=browse&fm=organic&iid=43d433c0-1b37-4087-a8e1-d74d77eec1ec.RNCHTY97NH37Q8QZ.SEARCH&ppt=None&ppn=None&ssid=1bp1tgw1e80000001797272834834&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:15.599769",
+      "quick_analysis": {
+        "quick_score": 68,
+        "top_pros": [
+          "Budget friendly cost",
+          "Reliable rain coverage"
+        ],
+        "top_con": "Thin waterproof coating",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Women Multicolor Camisole",
+      "price": 279,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/camisole-slip/l/s/t/28-2-net-padded-slip-everyday-innerwear-aadhya-enterprise-original-imahr9myersxkdcj.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/vronex-women-camisole/p/itm06b12c9206c3f?pid=CSPHTY8BXRK5SGFG&lid=LSTCSPHTY8BXRK5SGFG8GQZZH&marketplace=FLIPKART&store=clo&srno=b_1_7&otracker=browse&fm=organic&iid=43d433c0-1b37-4087-a8e1-d74d77eec1ec.CSPHTY8BXRK5SGFG.SEARCH&ppt=None&ppn=None&ssid=1bp1tgw1e80000001797272834834&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:15.599872",
       "quick_analysis": {
         "quick_score": 70,
         "top_pros": [
-          "Fast charging support",
-          "Reliable brand presence"
+          "Multicolor pack convenience",
+          "Versatile innerwear use"
         ],
-        "top_con": "Low base RAM",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Ai+ Pulse 2 FE (Black, 64 GB)",
-      "price": 10999,
-      "category": "Electronics",
-      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/i/m/a/-original-imahrn3tvdhcpmyw.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/ai-pulse-2-fe-black-64-gb/p/itm8310c24b71215?pid=MOBHQZVXATCFM5FK&lid=LSTMOBHQZVXATCFM5FKKIV8QZ&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_9&otracker=browse&fm=organic&iid=06de31e5-4110-46a5-bfe6-5ea7ced43bd2.MOBHQZVXATCFM5FK.SEARCH&ppt=None&ppn=None&ssid=n1ufukhp6o0000001797178952505&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:32.864342",
-      "quick_analysis": {
-        "quick_score": 55,
-        "top_pros": [
-          "Affordable budget option",
-          "Decent discount available"
-        ],
-        "top_con": "Limited internal storage",
+        "top_con": "Stitch durability concerns",
         "quick_verdict": "Wait for more data"
       }
     },
     {
-      "name": "Mivi One 5G (Blue, 128 GB)",
-      "price": 14999,
-      "category": "Electronics",
-      "image_url": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/y/g/z/-original-imahrgb9whbkdauw.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/mivi-one-5g-blue-128-gb/p/itmde179056e0187?pid=MOBHR3ZP5ZJG8EXR&lid=LSTMOBHR3ZP5ZJG8EXR1KOC6G&marketplace=FLIPKART&store=tyy%2F4io&srno=b_1_10&otracker=browse&fm=organic&iid=06de31e5-4110-46a5-bfe6-5ea7ced43bd2.MOBHR3ZP5ZJG8EXR.SEARCH&ppt=None&ppn=None&ssid=n1ufukhp6o0000001797178952505&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:32.864446",
+      "name": "Girls Maxi/Full Length Casual Dress",
+      "price": 486,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/kids-dress/s/k/a/3-6-months-42590230-kalini-original-imahqfxsktzxrwcg.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/hoc-girls-maxi-full-length-casual-dress/p/itm3f27f44d434f5?pid=KDEHTY7GGKDZ8DCH&lid=LSTKDEHTY7GGKDZ8DCHTBCEJW&marketplace=FLIPKART&store=clo&srno=b_1_8&otracker=browse&fm=organic&iid=43d433c0-1b37-4087-a8e1-d74d77eec1ec.KDEHTY7GGKDZ8DCH.SEARCH&ppt=None&ppn=None&ssid=1bp1tgw1e80000001797272834834&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:15.599956",
       "quick_analysis": {
-        "quick_score": 69,
+        "quick_score": 74,
         "top_pros": [
-          "5G connectivity supported",
-          "Good storage capacity"
+          "Full sleeve coverage",
+          "Stylish party look"
         ],
-        "top_con": "Low base RAM",
+        "top_con": "Higher price point",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Mulkraj ortho Boys, Girls, Men, Women Leg Warmer",
+      "price": 249,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/leg-warmer/o/y/1/free-3d-knee-cap-for-men-and-women-elastic-compression-knee-original-imahsbxeehrfapub.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/mulkraj-ortho-boys-girls-men-women-leg-warmer/p/itm22a31c9e48615?pid=LWMHSAPBDGHNRRX8&lid=LSTLWMHSAPBDGHNRRX81KNHGT&marketplace=FLIPKART&store=clo&srno=b_1_9&otracker=browse&fm=organic&iid=43d433c0-1b37-4087-a8e1-d74d77eec1ec.LWMHSAPBDGHNRRX8.SEARCH&ppt=None&ppn=None&ssid=1bp1tgw1e80000001797272834834&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:15.600093",
+      "quick_analysis": {
+        "quick_score": 78,
+        "top_pros": [
+          "Universal family sizing",
+          "Good winter warmth"
+        ],
+        "top_con": "Elastic may lose stretch",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Embroidered, Self Design, Embellished Bollywood Satin S...",
+      "price": 1150,
+      "category": "Fashion",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/sari/2/3/g/free-jasleen-1-k-5-fashion-unstitched-original-imahtnbwgatygp8w.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/mayraafashion-embroidered-self-design-embellished-bollywood-satin-saree/p/itm31be646effdf3?pid=SARHTY7TKQCFDTZG&lid=LSTSARHTY7TKQCFDTZGQ7ZYTJ&marketplace=FLIPKART&store=clo&srno=b_1_10&otracker=browse&fm=organic&iid=43d433c0-1b37-4087-a8e1-d74d77eec1ec.SARHTY7TKQCFDTZG.SEARCH&ppt=None&ppn=None&ssid=1bp1tgw1e80000001797272834834&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:15.600221",
+      "quick_analysis": {
+        "quick_score": 71,
+        "top_pros": [
+          "Elegant satin fabric",
+          "Detailed embroidery work"
+        ],
+        "top_con": "Satin fabric slips easily",
         "quick_verdict": "Wait for more data"
       }
     },
     {
-      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
-      "price": 98,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/c/2/1/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahtsnxqd8gmwtb.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-11476/p/itma00b88f324263?pid=LSKHTSPKKCHSWCC2&lid=LSTLSKHTSPKKCHSWCC2KBVODI&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_1&otracker=browse&fm=organic&iid=df5164ac-d322-499d-aeb2-9ff4e68c2d53.LSKHTSPKKCHSWCC2.SEARCH&ppt=None&ppn=None&ssid=zm3upt4vao0000001797178960276&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:40.529132",
-      "quick_analysis": {
-        "quick_score": 65,
-        "top_pros": [
-          "Long lasting formula",
-          "Convenient pack of four"
-        ],
-        "top_con": "Shade may be drying",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
-      "price": 98,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/b/c/c/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahts6cqt3bctcz.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-1952/p/itmadd35efa2cb85?pid=LSKHTS6TAFPHTQYB&lid=LSTLSKHTS6TAFPHTQYBSOYZCH&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_2&otracker=browse&fm=organic&iid=df5164ac-d322-499d-aeb2-9ff4e68c2d53.LSKHTS6TAFPHTQYB.SEARCH&ppt=None&ppn=None&ssid=zm3upt4vao0000001797178960276&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:40.529282",
-      "quick_analysis": {
-        "quick_score": 65,
-        "top_pros": [
-          "Mini size for travel",
-          "Matte finish look"
-        ],
-        "top_con": "Limited red shade variety",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
-      "price": 98,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/f/z/d/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahtt7hyh6h2znw.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-31160-red/p/itmcfa7d1781f12c?pid=LSKHTTSQTMFBSXGF&lid=LSTLSKHTTSQTMFBSXGFWJGWC1&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_3&otracker=browse&fm=organic&iid=df5164ac-d322-499d-aeb2-9ff4e68c2d53.LSKHTTSQTMFBSXGF.SEARCH&ppt=None&ppn=None&ssid=zm3upt4vao0000001797178960276&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:40.529428",
-      "quick_analysis": {
-        "quick_score": 65,
-        "top_pros": [
-          "Affordable multi pack",
-          "Long shelf life"
-        ],
-        "top_con": "Small product quantities",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
-      "price": 98,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/k/j/t/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahts6xtf435zjw.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-5276-red/p/itmcb5cf5da845dd?pid=LSKHTSC7EDHZ9VFS&lid=LSTLSKHTSC7EDHZ9VFSZGJWA7&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_4&otracker=browse&fm=organic&iid=df5164ac-d322-499d-aeb2-9ff4e68c2d53.LSKHTSC7EDHZ9VFS.SEARCH&ppt=None&ppn=None&ssid=zm3upt4vao0000001797178960276&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:40.529571",
-      "quick_analysis": {
-        "quick_score": 65,
-        "top_pros": [
-          "Vibrant red shades",
-          "Compact mini format"
-        ],
-        "top_con": "May require frequent touchups",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Arals Strawberry Lip Serum for Soft & Hydrated Lips – P...",
-      "price": 197,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lip-balm/z/e/b/10-strawberry-lip-serum-for-soft-hydrated-lips-pack-of-2-1-arals-original-imahshruzfrgxjyx.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/arals-strawberry-lip-serum-soft-hydrated-lips-pack-2-strawberry/p/itm060e95e778847?pid=LPBHSHRUFFGYTQTZ&lid=LSTLPBHSHRUFFGYTQTZO5KNCP&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_5&otracker=browse&fm=organic&iid=df5164ac-d322-499d-aeb2-9ff4e68c2d53.LPBHSHRUFFGYTQTZ.SEARCH&ppt=None&ppn=None&ssid=zm3upt4vao0000001797178960276&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:40.529715",
-      "quick_analysis": {
-        "quick_score": 70,
-        "top_pros": [
-          "Contains active ingredients",
-          "Provides intense moisturization"
-        ],
-        "top_con": "Strong fragrance possible",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
-      "price": 98,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/q/j/6/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahtt7abdz7katn.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-24057/p/itm50bc39c196bdb?pid=LSKHTTJZCTY4TYEN&lid=LSTLSKHTTJZCTY4TYENHIUUTR&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_6&otracker=browse&fm=organic&iid=df5164ac-d322-499d-aeb2-9ff4e68c2d53.LSKHTTJZCTY4TYEN.SEARCH&ppt=None&ppn=None&ssid=zm3upt4vao0000001797178960276&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:40.529854",
-      "quick_analysis": {
-        "quick_score": 65,
-        "top_pros": [
-          "Good value bundle",
-          "Easy to carry"
-        ],
-        "top_con": "Formula might feel heavy",
-        "quick_verdict": "Wait for more data"
-      }
-    },
-    {
-      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
-      "price": 98,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/7/7/n/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahts6drd4mhdmq.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-1109-red/p/itm91f2237c254ad?pid=LSKHTS82BCA2ZSDZ&lid=LSTLSKHTS82BCA2ZSDZCL9JYE&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_7&otracker=browse&fm=organic&iid=df5164ac-d322-499d-aeb2-9ff4e68c2d53.LSKHTS82BCA2ZSDZ.SEARCH&ppt=None&ppn=None&ssid=zm3upt4vao0000001797178960276&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:40.529987",
-      "quick_analysis": {
-        "quick_score": 65,
-        "top_pros": [
-          "Attractive red tones",
-          "Matte texture effect"
-        ],
-        "top_con": "Transfer resistant issues",
-        "quick_verdict": "Worth checking"
-      }
-    },
-    {
-      "name": "kiclin Rose Facial Wet Wipes | Pack of 75 piece",
-      "price": 63,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/facial-tissue/u/k/j/rose-facial-wet-wipes-pack-of-75-piece-54-54-kiclin-original-imahtufhncfwfkfw.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/kiclin-rose-facial-wet-wipes-pack-75-piece/p/itm2ea269b08098a?pid=FLTHTSXBNTQB6ZQM&lid=LSTFLTHTSXBNTQB6ZQMUNFZBF&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_8&otracker=browse&fm=organic&iid=df5164ac-d322-499d-aeb2-9ff4e68c2d53.FLTHTSXBNTQB6ZQM.SEARCH&ppt=None&ppn=None&ssid=zm3upt4vao0000001797178960276&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:40.530125",
+      "name": "SEVRIZ {1PIS+BLACK+SOAPDISPENCER}.3 Washing Machine Soa...",
+      "price": 154,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/wash-mac-soap-dispenser/4/c/k/1pis-black-soapdispencer-3-sevriz-original-imahtsvmea5fwpv9.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/sevriz-1pis-black-soapdispencer-3-washing-machine-soap-dispenser/p/itmb3b1725ea41d6?pid=WAAHTSVMTHEZZGNZ&lid=LSTWAAHTSVMTHEZZGNZPGVXYD&marketplace=FLIPKART&store=j9e&srno=b_1_1&otracker=browse&fm=organic&iid=3bce6263-9a05-4d13-bcc4-011d897a8bc3.WAAHTSVMTHEZZGNZ.SEARCH&ppt=None&ppn=None&ssid=a86yeoczf40000001797272838291&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:18.662033",
       "quick_analysis": {
         "quick_score": 60,
         "top_pros": [
-          "Convenient large pack",
-          "Pleasant rose scent"
+          "Decent washing machine accessory",
+          "Sleek black design"
         ],
-        "top_con": "Can dry out quickly",
+        "top_con": "Limited brand reliability",
         "quick_verdict": "Wait for more data"
       }
     },
     {
-      "name": "Ravix Silicone Face Washing Tool for Gentle Skin Care",
-      "price": 130,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/brush-applicator/0/l/s/silicone-face-washing-tool-for-gentle-skin-care-1-ig-1096-ravix-original-imahtxg4mjzqzgjc.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/ravix-silicone-face-washing-tool-gentle-skin-care/p/itm0000cda5fb699?pid=BARHTXG4T66FHHZ8&lid=LSTBARHTXG4T66FHHZ8GFGJC9&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_9&otracker=browse&fm=organic&iid=df5164ac-d322-499d-aeb2-9ff4e68c2d53.BARHTXG4T66FHHZ8.SEARCH&ppt=None&ppn=None&ssid=zm3upt4vao0000001797178960276&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:40.530262",
+      "name": "SEVRIZ {1PIS+BLACK+SOAPDISPENCER}.5 Washing Machine Soa...",
+      "price": 154,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/wash-mac-soap-dispenser/g/m/b/1pis-black-soapdispencer-5-sevriz-original-imahtsw7t8tzny6h.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/sevriz-1pis-black-soapdispencer-5-washing-machine-soap-dispenser/p/itm63e5b8b599f45?pid=WAAHTSW7WSNXXEZJ&lid=LSTWAAHTSW7WSNXXEZJCZVQXL&marketplace=FLIPKART&store=j9e&srno=b_1_2&otracker=browse&fm=organic&iid=3bce6263-9a05-4d13-bcc4-011d897a8bc3.WAAHTSW7WSNXXEZJ.SEARCH&ppt=None&ppn=None&ssid=a86yeoczf40000001797272838291&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:18.662130",
       "quick_analysis": {
-        "quick_score": 70,
+        "quick_score": 60,
         "top_pros": [
-          "Gentle silicone bristles",
-          "Reusable and hygienic"
+          "Useful soap dispenser",
+          "Standard replacement part"
         ],
-        "top_con": "Lacks ergonomic grip handle",
+        "top_con": "Vague product details",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Orient Electric by Electric Panache Plus DIPCP11LP 1100...",
+      "price": 899,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/iron/x/k/u/panache-plus-dipcp11lp-orient-electric-original-imahufyctxtfjhck.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/orient-electric-panache-plus-dipcp11lp-1100-w-dry-iron/p/itma7dbb6c955a39?pid=IRNHUFYCW4AHZFWZ&lid=LSTIRNHUFYCW4AHZFWZD5T0I9&marketplace=FLIPKART&store=j9e&srno=b_1_3&otracker=browse&fm=organic&iid=3bce6263-9a05-4d13-bcc4-011d897a8bc3.IRNHUFYCW4AHZFWZ.SEARCH&ppt=None&ppn=None&ssid=a86yeoczf40000001797272838291&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:18.662249",
+      "quick_analysis": {
+        "quick_score": 82,
+        "top_pros": [
+          "Trusted brand name",
+          "Affordable pricing"
+        ],
+        "top_con": "Basic dry iron features",
         "quick_verdict": "Worth checking"
       }
     },
     {
-      "name": "Saanwe Color Shine - Quick Dry Glossy Nail Paint Combo ...",
-      "price": 198,
-      "category": "Beauty",
-      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/nail-polish/i/j/i/36-color-shine-quick-dry-glossy-nail-paint-combo-set-of-6-original-imahtyq7ypezzhyq.jpeg?q=70",
-      "flipkart_url": "https://www.flipkart.com/saanwe-color-shine-quick-dry-glossy-nail-paint-combo-set-6-ggdbvpaoji-poiuyuiop76788041/p/itm3daaa17c9af1b?pid=NLPHTYQ78MHK9MHB&lid=LSTNLPHTYQ78MHK9MHBOD8O6I&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_10&otracker=browse&fm=organic&iid=df5164ac-d322-499d-aeb2-9ff4e68c2d53.NLPHTYQ78MHK9MHB.SEARCH&ppt=None&ppn=None&ssid=zm3upt4vao0000001797178960276&ov_redirect=true&ov_redirect=true",
-      "scraped_at": "2026-12-13T16:22:40.530393",
+      "name": "ARVOCQ Mini fridge 4L Mini Skincare Fridge with LED Mir...",
+      "price": 3998,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/compact-refrigerator/j/k/7/mini-fridge-arvocq-4-original-imahtw7dahyxpt6m.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/arvocq-mini-fridge-4l-skincare-led-mirror-light-portable-ac-dc-cooler-4-l-compact-refrigerator/p/itma35b1d48a54e9?pid=CRFHTW7DHGSJHM4Y&lid=LSTCRFHTW7DHGSJHM4YRHMGNC&marketplace=FLIPKART&store=j9e&srno=b_1_4&otracker=browse&fm=organic&iid=3bce6263-9a05-4d13-bcc4-011d897a8bc3.CRFHTW7DHGSJHM4Y.SEARCH&ppt=None&ppn=None&ssid=a86yeoczf40000001797272838291&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:18.662347",
+      "quick_analysis": {
+        "quick_score": 70,
+        "top_pros": [
+          "Convenient skincare storage",
+          "Built-in LED mirror"
+        ],
+        "top_con": "Small 4L capacity",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "HOTKETTLE Travel-Electric-Kettle_110(Silicon) Electric ...",
+      "price": 448,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/electric-kettle/o/t/l/travel-electric-kettle-110-silicon-hotkettle-original-imahtuvpumwkacrm.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/hotkettle-travel-electric-kettle-110-silicon-electric-kettle/p/itm527db2bafeeda?pid=EKTHTUVPUPMZZZVG&lid=LSTEKTHTUVPUPMZZZVGZEZY6F&marketplace=FLIPKART&store=j9e&srno=b_1_5&otracker=browse&fm=organic&iid=3bce6263-9a05-4d13-bcc4-011d897a8bc3.EKTHTUVPUPMZZZVG.SEARCH&ppt=None&ppn=None&ssid=a86yeoczf40000001797272838291&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:18.662453",
+      "quick_analysis": {
+        "quick_score": 68,
+        "top_pros": [
+          "Collapsible silicon build",
+          "Travel friendly design"
+        ],
+        "top_con": "Durability concerns over time",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "SKYLINE VTL-6262 VTL-6262 Egg Cooker",
+      "price": 1699,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/egg-cooker/0/a/j/8-vtl-6262-skyline-original-imahtwc4qteq63aq.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/skyline-vtl-6262-egg-cooker/p/itm1fac6c32adb25?pid=EGGHTWC7UUBNYYTN&lid=LSTEGGHTWC7UUBNYYTNGPBUEI&marketplace=FLIPKART&store=j9e&srno=b_1_6&otracker=browse&fm=organic&iid=3bce6263-9a05-4d13-bcc4-011d897a8bc3.EGGHTWC7UUBNYYTN.SEARCH&ppt=None&ppn=None&ssid=a86yeoczf40000001797272838291&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:18.662547",
       "quick_analysis": {
         "quick_score": 65,
         "top_pros": [
-          "Quick dry formula",
-          "Glossy finish combo"
+          "Fast egg boiling",
+          "Stainless steel finish"
         ],
-        "top_con": "Prone to easy chipping",
+        "top_con": "Slightly high price point",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Rainseal Portable Mini Juicer Blender 400ml, USB Rechar...",
+      "price": 550,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/mixer-juicer-jar/v/h/9/portable-mini-juicer-blender-400ml-usb-rechargeable-mixer-40w-2-original-imahrw99myumgzsh.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/rainseal-portable-mini-juicer-blender-400ml-usb-rechargeable-mixer-40w-2-jars-mixer-jar/p/itm93d927667f1ca?pid=MJJHRW9962JZWQSR&lid=LSTMJJHRW9962JZWQSRYDAURG&marketplace=FLIPKART&store=j9e&srno=b_1_7&otracker=browse&fm=organic&iid=3bce6263-9a05-4d13-bcc4-011d897a8bc3.MJJHRW9962JZWQSR.SEARCH&ppt=None&ppn=None&ssid=a86yeoczf40000001797272838291&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:18.662650",
+      "quick_analysis": {
+        "quick_score": 67,
+        "top_pros": [
+          "USB rechargeable portability",
+          "Includes two jars"
+        ],
+        "top_con": "Low 40W power output",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Shamb Stainless Steel Multipurpose Bati Cooker & Gas Ta...",
+      "price": 898,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/food-maker/v/o/g/stainless-steel-multipurpose-bati-cooker-gas-tandoor-oven-with-original-imahtv7b6mteznwr.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/shamb-stainless-steel-multipurpose-bati-cooker-gas-tandoor-oven-grill-rack-food-steamer/p/itm4e2adbd247de5?pid=FDMHTV7BGYMWJHTX&lid=LSTFDMHTV7BGYMWJHTXPNYBAL&marketplace=FLIPKART&store=j9e&srno=b_1_8&otracker=browse&fm=organic&iid=3bce6263-9a05-4d13-bcc4-011d897a8bc3.FDMHTV7BGYMWJHTX.SEARCH&ppt=None&ppn=None&ssid=a86yeoczf40000001797272838291&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:18.662749",
+      "quick_analysis": {
+        "quick_score": 72,
+        "top_pros": [
+          "Multipurpose tandoor cooker",
+          "Durable stainless steel"
+        ],
+        "top_con": "Requires specific stove space",
         "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Anushka Arya trades Pro Fruit Juicer 240 W Juicer Mixer...",
+      "price": 497,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/mixer-grinder-juicer/9/q/c/ak-862a-rechargeable-portable-usb-juicer-bottle-slectric-mixer-original-imahgtd7h3nexxvj.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/anushka-arya-trades-pro-fruit-juicer-240-w-mixer-grinder/p/itme9b252fef02dd?pid=MIXHTVXYKNMARDDJ&lid=LSTMIXHTVXYKNMARDDJL2AE6C&marketplace=FLIPKART&store=j9e&srno=b_1_9&otracker=browse&fm=organic&iid=3bce6263-9a05-4d13-bcc4-011d897a8bc3.MIXHTVXYKNMARDDJ.SEARCH&ppt=None&ppn=None&ssid=a86yeoczf40000001797272838291&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:18.662852",
+      "quick_analysis": {
+        "quick_score": 58,
+        "top_pros": [
+          "Compact fruit juicer",
+          "Multifunctional mixing"
+        ],
+        "top_con": "Unknown third-party seller",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Vyna Electric Immersion Rod 1500 W Shock Proof Immersio...",
+      "price": 799,
+      "category": "Home_Kitchen",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/immersion-rod/2/h/n/1500-immersion-rod-vyna-electric-original-imahtxcwjscs8tnz.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/vyna-electric-immersion-rod-1500-w-shock-proof-heater/p/itm6d4472df38670?pid=IMMHTXCWFGPEBAZQ&lid=LSTIMMHTXCWFGPEBAZQAST4VZ&marketplace=FLIPKART&store=j9e&srno=b_1_10&otracker=browse&fm=organic&iid=3bce6263-9a05-4d13-bcc4-011d897a8bc3.IMMHTXCWFGPEBAZQ.SEARCH&ppt=None&ppn=None&ssid=a86yeoczf40000001797272838291&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:18.662950",
+      "quick_analysis": {
+        "quick_score": 75,
+        "top_pros": [
+          "High 1500W power",
+          "Shock proof design"
+        ],
+        "top_con": "Safety precautions required",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
+      "price": 98,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/f/x/e/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahtubsheaurr7j.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-90458-red/p/itm914bb27dc6871?pid=LSKHTWJBQP5HG8FZ&lid=LSTLSKHTWJBQP5HG8FZPP0ARO&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_1&otracker=browse&fm=organic&iid=5e735273-eeba-4cda-88a2-709995d7ddfa.LSKHTWJBQP5HG8FZ.SEARCH&ppt=None&ppn=None&ssid=yb9ak73pz40000001797272842829&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:24.689814",
+      "quick_analysis": {
+        "quick_score": 75,
+        "top_pros": [
+          "Longlasting matte finish",
+          "Convenient pack of 4"
+        ],
+        "top_con": "Unverified brand quality",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Ridoy Non Transfer Nude Lipstick Waterproof | Pack of 4...",
+      "price": 98,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/n/b/8/11-non-transfer-nude-lipstick-waterproof-pack-of-4-nude-edition-original-imahuymhdxgwfyku.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/ridoy-non-transfer-nude-lipstick-waterproof-pack-4-brown-shades/p/itm008435b222f86?pid=LSKHUYMMYQKENGY3&lid=LSTLSKHUYMMYQKENGY3B7RLEM&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_2&otracker=browse&fm=organic&iid=5e735273-eeba-4cda-88a2-709995d7ddfa.LSKHUYMMYQKENGY3.SEARCH&ppt=None&ppn=None&ssid=yb9ak73pz40000001797272842829&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:24.689926",
+      "quick_analysis": {
+        "quick_score": 75,
+        "top_pros": [
+          "Waterproof formula",
+          "Popular nude shades"
+        ],
+        "top_con": "May dry out lips",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
+      "price": 98,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/v/u/j/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahttbduqrwzkcd.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-59990-red/p/itm37324978dcb57?pid=LSKHTXKAGYUNDXWT&lid=LSTLSKHTXKAGYUNDXWTN4STBS&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_3&otracker=browse&fm=organic&iid=5e735273-eeba-4cda-88a2-709995d7ddfa.LSKHTXKAGYUNDXWT.SEARCH&ppt=None&ppn=None&ssid=yb9ak73pz40000001797272842829&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:24.690019",
+      "quick_analysis": {
+        "quick_score": 74,
+        "top_pros": [
+          "Mini size for travel",
+          "Attractive red shades"
+        ],
+        "top_con": "Limited shade variation",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
+      "price": 98,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/1/9/y/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahttbakbfu5p4q.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-51408-red/p/itm88bfc0fb89b7f?pid=LSKHTV6HNJVCMZGF&lid=LSTLSKHTV6HNJVCMZGFQWRP1U&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_4&otracker=browse&fm=organic&iid=5e735273-eeba-4cda-88a2-709995d7ddfa.LSKHTV6HNJVCMZGF.SEARCH&ppt=None&ppn=None&ssid=yb9ak73pz40000001797272842829&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:24.690115",
+      "quick_analysis": {
+        "quick_score": 74,
+        "top_pros": [
+          "Affordable multi-pack",
+          "Liquid matte texture"
+        ],
+        "top_con": "Unknown pigment payoff",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "SADIKSHA Mehndi Stencil Floral Paisley Jaal Henna Desig...",
+      "price": 152,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/tattoo/i/6/l/1-18-yes-d60-mehendiaura-20-original-imahzzg87bhkger3.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/sadiksha-mehndi-stencil-floral-paisley-jaal-henna-design-wedding-karwa-chauth/p/itm4ec4509e42581?pid=TTTHZZGAURXZGQ5S&lid=LSTTTTHZZGAURXZGQ5SWBVT8T&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_5&otracker=browse&fm=organic&iid=5e735273-eeba-4cda-88a2-709995d7ddfa.TTTHZZGAURXZGQ5S.SEARCH&ppt=None&ppn=None&ssid=yb9ak73pz40000001797272842829&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:24.690223",
+      "quick_analysis": {
+        "quick_score": 78,
+        "top_pros": [
+          "Intricate floral design",
+          "Easy application stencils"
+        ],
+        "top_con": "Single use stencil",
+        "quick_verdict": "Worth checking"
+      }
+    },
+    {
+      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
+      "price": 98,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/h/c/2/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahtubgzmhkyfud.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-91402-red/p/itm8e8a7eecf4a79?pid=LSKHTWH7CYFQD2JE&lid=LSTLSKHTWH7CYFQD2JERC5XBB&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_6&otracker=browse&fm=organic&iid=5e735273-eeba-4cda-88a2-709995d7ddfa.LSKHTWH7CYFQD2JE.SEARCH&ppt=None&ppn=None&ssid=yb9ak73pz40000001797272842829&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:24.690313",
+      "quick_analysis": {
+        "quick_score": 74,
+        "top_pros": [
+          "Compact mini pack",
+          "Longlasting wear time"
+        ],
+        "top_con": "Potential color smudging",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
+      "price": 98,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/a/d/r/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahtubdu8g9guw8.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-86095-red/p/itm93ec0f8189b1f?pid=LSKHTX7YFPHEVQXW&lid=LSTLSKHTX7YFPHEVQXWDPUPFQ&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_7&otracker=browse&fm=organic&iid=5e735273-eeba-4cda-88a2-709995d7ddfa.LSKHTX7YFPHEVQXW.SEARCH&ppt=None&ppn=None&ssid=yb9ak73pz40000001797272842829&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:24.690403",
+      "quick_analysis": {
+        "quick_score": 74,
+        "top_pros": [
+          "Value pack of four",
+          "Matte finish look"
+        ],
+        "top_con": "Hard to remove completely",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
+      "price": 98,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/i/g/w/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahttbdz3zcyzwy.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-57963-red/p/itm22f1e2ee47d58?pid=LSKHTXDH8JDUFKGW&lid=LSTLSKHTXDH8JDUFKGWZDIOSB&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_8&otracker=browse&fm=organic&iid=5e735273-eeba-4cda-88a2-709995d7ddfa.LSKHTXDH8JDUFKGW.SEARCH&ppt=None&ppn=None&ssid=yb9ak73pz40000001797272842829&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:24.690494",
+      "quick_analysis": {
+        "quick_score": 74,
+        "top_pros": [
+          "Portable mini lipsticks",
+          "Bold red colors"
+        ],
+        "top_con": "Drying liquid formula",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
+      "price": 98,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/m/s/f/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahtuckyhpg49fn.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-93184-red/p/itm4e7600d2dca0e?pid=LSKHTWHNS7GGFHCP&lid=LSTLSKHTWHNS7GGFHCPCX28ZP&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_9&otracker=browse&fm=organic&iid=5e735273-eeba-4cda-88a2-709995d7ddfa.LSKHTWHNS7GGFHCP.SEARCH&ppt=None&ppn=None&ssid=yb9ak73pz40000001797272842829&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:24.690582",
+      "quick_analysis": {
+        "quick_score": 74,
+        "top_pros": [
+          "Good variety pack",
+          "Matte texture effect"
+        ],
+        "top_con": "Lack of customer reviews",
+        "quick_verdict": "Wait for more data"
+      }
+    },
+    {
+      "name": "Rastic Assure Red Edittion Liquid Matte Mini Longlastin...",
+      "price": 98,
+      "category": "Beauty",
+      "image_url": "https://rukminim2.flixcart.com/image/612/612/xif0q/lipstick/j/v/u/8-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-of-4-original-imahtubhxnybywfj.jpeg?q=70",
+      "flipkart_url": "https://www.flipkart.com/rastic-assure-red-edittion-liquid-matte-mini-longlasting-lipstick-pack-4-fsn-92508-red/p/itm73548cedeac5b?pid=LSKHTWJ2D6FJZRHH&lid=LSTLSKHTWJ2D6FJZRHHGGFS8R&marketplace=FLIPKART&store=g9b%2Fffi&srno=b_1_10&otracker=browse&fm=organic&iid=5e735273-eeba-4cda-88a2-709995d7ddfa.LSKHTWJ2D6FJZRHH.SEARCH&ppt=None&ppn=None&ssid=yb9ak73pz40000001797272842829&ov_redirect=true&ov_redirect=true",
+      "scraped_at": "2026-12-14T18:27:24.690672",
+      "quick_analysis": {
+        "quick_score": 74,
+        "top_pros": [
+          "Four mini lipsticks",
+          "Longlasting red hues"
+        ],
+        "top_con": "May require frequent touchups",
+        "quick_verdict": "Wait for more data"
       }
     }
   ]

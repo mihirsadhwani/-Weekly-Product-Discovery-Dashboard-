@@ -36,16 +36,9 @@ def _try_mongo_sync(mode: str) -> None:
 
 def run_daily_light() -> None:
     print(f"\n[RUN] Daily Light Scrape - {datetime.now().strftime('%Y-%m-%d %H:%M')}")
-    result = subprocess.run("cd phase1_scraping && python run_light_scrape.py", shell=True)
-    if result.returncode != 0:
-        # Tor is occasionally unavailable for 30-60 min (all Indian exit nodes busy/down).
-        # A missed daily attempt is non-critical — runs 3x/day and existing data is still valid.
-        # Exit 0 so the pipeline shows green and the commit step sees "no changes" cleanly.
-        print("[WARN] Daily scrape returned 0 products — Tor may be temporarily unavailable")
-        print("[INFO] Existing data unchanged. Next scheduled run will retry automatically.")
-    else:
-        print("[OK] Output: output/fresh_finds.json\n")
-        _try_mongo_sync("daily")
+    run_phase("Daily Fresh Finds", "cd phase1_scraping && python run_light_scrape.py")
+    print("[OK] Output: output/fresh_finds.json")
+    _try_mongo_sync("daily")
 
 
 def run_weekly_full() -> None:

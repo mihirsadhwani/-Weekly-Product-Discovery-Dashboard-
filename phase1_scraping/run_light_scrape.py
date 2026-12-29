@@ -18,6 +18,7 @@ from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+from listing_guard import limited_listing, product_id, validated_rows
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent.parent / 'phase2_analysis'))
@@ -73,12 +74,8 @@ def _fetch_listing(url: str, category: str, via_tor: bool = False, scraperapi_ke
     }
 
     if scraperapi_key:
-        fetch_url = 'http://api.scraperapi.com'
-        params = {'api_key': scraperapi_key, 'url': url, 'country_code': 'in'}
-        req_headers = {}
-        proxies = None
-        timeout = 60
-    elif via_tor:
+        return _parse_daily_html(limited_listing(url, scraperapi_key), category)
+    if via_tor:
         fetch_url = url
         params = {}
         req_headers = headers
@@ -107,7 +104,11 @@ def _fetch_listing(url: str, category: str, via_tor: bool = False, scraperapi_ke
     else:
         return []
 
-    soup = BeautifulSoup(resp.text, 'html.parser')
+    return _parse_daily_html(resp.text, category)
+
+
+def _parse_daily_html(html, category):
+    soup = BeautifulSoup(html, 'html.parser')
     products = []
 
     # Find product cards — try selectors in priority order
@@ -119,10 +120,12 @@ def _fetch_listing(url: str, category: str, via_tor: bool = False, scraperapi_ke
         ('div', {'class': 'yKfJKb'}),
     ]:
         cards = soup.find_all(sel, attrs)
-        if len(cards) > 3:
+        if cards:
             break
 
-    for card in cards[:10]:
+    for card in cards:
+        if len(products) >= 10:
+            break
         try:
             # Name
             name_el = (
@@ -164,6 +167,9 @@ def _fetch_listing(url: str, category: str, via_tor: bool = False, scraperapi_ke
             )
             price_text = price_el.get_text(strip=True) if price_el else ''
             price = int(''.join(filter(str.isdigit, price_text))) if price_text else None
+
+            if not price or price <= 0:
+                continue
 
             # Image
             img_el = card.find('img')
@@ -271,9 +277,7 @@ def _scrape_reviews(page, product_url: str, max_reviews: int = 10) -> list[str]:
 # Main
 # ---------------------------------------------------------------------------
 
-def scrape_light() -> list[dict]:
-    """Full daily scrape: listings → reviews → AI analysis → fresh_finds.json."""
-
+def _legacy_listings() -> list[dict]:
     scraperapi_key = os.environ.get('SCRAPERAPI_KEY', '')
 
     # Phase A: fetch listing pages with plain HTTP (no browser)
@@ -316,11 +320,24 @@ def scrape_light() -> list[dict]:
             products.extend(stubs)
             print(f'  {category}: {len(stubs)} products')
             time.sleep(random.uniform(1.0, 2.0))
+    return products
+
+
+def scrape_light() -> list[dict]:
+    """Full daily scrape: listings → reviews → AI analysis → fresh_finds.json."""
+
+    key = os.environ.get('APISH_KEY', '').strip()
+    if key:
+        from structured_listings import fetch_listings
+        products = fetch_listings(key, CATEGORY_URLS, weekly=False)
+    else:
+        products = _legacy_listings()
 
     if not products:
         print('No products found from listing pages.')
         return []
 
+    products = validated_rows(products, CATEGORY_URLS, 10)
     print(f'\nTotal stubs: {len(products)} — fetching reviews...')
 
     # Phase B: visit each product page for reviews (needs Playwright)
@@ -381,10 +398,9 @@ def scrape_light() -> list[dict]:
     except Exception:
         pass
 
-    existing_urls = {p['flipkart_url'] for p in existing_products}
-    new_products = [p for p in products if p['flipkart_url'] not in existing_urls]
-    merged = existing_products + new_products
-    print(f'New this run: {len(new_products)} | Total today: {len(merged)}')
+    by_id = {product_id(p): p for p in existing_products}
+    by_id.update({product_id(p): p for p in products})
+    merged = list(by_id.values())
 
     output = {
         'date': datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -395,9 +411,9 @@ def scrape_light() -> list[dict]:
     with open(output_path, 'w', encoding='utf-8') as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
 
-    print(f'\nDone: {len(new_products)} new products this run, {analyzed} with AI analysis')
+    print(f'\nDone: {len(products)} products fetched this run, {analyzed} with AI analysis')
     print(f'Saved: {output_path}')
-    return new_products
+    return products
 
 
 if __name__ == '__main__':

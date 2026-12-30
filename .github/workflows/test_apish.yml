@@ -41,12 +41,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -z "$APISH_KEY" ]; then
-            echo "::warning::Live test skipped: APISH_KEY is not configured"
-            exit 0
+            echo "::error::Live test blocked: APISH_KEY is not configured"
+            exit 1
           fi
           if [ -z "$GEMINI_API_KEY" ]; then
-            echo "::warning::Live test skipped: GEMINI_API_KEY is not configured"
-            exit 0
+            echo "::error::Live test blocked: GEMINI_API_KEY is not configured"
+            exit 1
           fi
           # No production writes, MongoDB credentials, or data artifacts.
           rm -rf output

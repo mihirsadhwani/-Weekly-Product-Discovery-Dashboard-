@@ -50,11 +50,12 @@ class TestListings(unittest.TestCase):
     @patch('requests.get')
     def test_page_limit_and_no_fallback(self, get):
         get.return_value = Mock(status_code=200)
-        payload = dict(products=[ITEM],next_page=2,credits_used=1,cached=False)
+        payload = dict(products=[ITEM],next_page=2,credits_used=1,cached=False,sid="g9b,ffi")
         get.return_value.json.return_value = payload
         self.assertEqual(len(fetch_listings('mock',CATEGORIES,False)),1)
         self.assertEqual(get.call_count,2)
         self.assertEqual(get.call_args.kwargs['params']['sort'],'recency_desc')
+        self.assertEqual(get.call_args.kwargs['params']['url'],'https://www.flipkart.com/beauty-and-grooming/pr?sid=g9b,ffi')
         for change in [dict(cached=True),dict(credits_used=4),dict(products=None)]:
             get.return_value.json.return_value = {**payload,**change}
             with self.assertRaises(RuntimeError):

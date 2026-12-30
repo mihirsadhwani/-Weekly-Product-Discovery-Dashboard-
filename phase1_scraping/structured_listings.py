@@ -4,6 +4,17 @@ from math import isfinite
 from urllib.parse import parse_qs, urlsplit
 import requests
 
+# These exact category paths and the women’s keyword substitute were verified in the live playground.
+CATEGORY_PATHS = {
+    "tyy,4io": "mobiles", "clo": "clothing-and-accessories",
+    "j9e": "home-and-kitchen", "g9b,ffi": "beauty-and-grooming",
+    "6bo,b5g": "laptops", "ckf,czl": "televisions",
+}
+WEEKLY_MIN_PRICE = {"Mobiles": 1500, "Laptops": 8000, "TVs": 5000,
+                    "Home_Kitchen": 300, "Beauty": 30, "Sports": 100,
+                    "Men_Fashion": 100, "Women_Fashion": 100}
+BAD_NAMES = {"add to compare", "add to cart", "buy now", "wishlist", "compare", "view details"}
+
 
 def number(value, low=0, high=float('inf')):
     return (type(value) in (float, int) and isfinite(value) and low <= value <= high)
@@ -40,6 +51,12 @@ def normalize(item, category, weekly):
         return None
     else:
         mrp = None
+    if name.strip().lower() in BAD_NAMES:
+        return None
+    if weekly:
+        max_discount = 95 if category in ("Men_Fashion", "Women_Fashion") else 92 if category == "Beauty" else 85
+        if price < WEEKLY_MIN_PRICE.get(category, 50) or discount > max_discount:
+            return None
     rating, reviews = item.get('rating'), item.get('reviews_count')
     return dict(name=name.strip(), category=category, sub_category=category, price=price,
                 original_price=mrp, discount_percent=discount,
@@ -53,11 +70,18 @@ def fetch_listings(key, categories, weekly):
     results = {}
     for category, url in categories.items():
         query = parse_qs(urlsplit(url).query)
-        if 'q' in query:
+        expected_sid = None
+        if weekly and category == "Women_Fashion":
+            # The configured SID returns category not found; use the live-tested query instead.
+            endpoint, params = "search", {"q": "women kurta saree dress ethnic wear"}
+        elif "q" in query:
             endpoint, params = "search", {"q": query["q"][0]}
         else:
-            endpoint, params = "category", {"sid": query["sid"][0]}
-        params.update(sort="popularity" if weekly else "recency_desc", in_stock="true", fresh="1")
+            expected_sid = query["sid"][0]
+            category_url = (f"https://www.flipkart.com/{CATEGORY_PATHS[expected_sid]}/pr?sid={expected_sid}"
+                            if expected_sid in CATEGORY_PATHS else url)
+            endpoint, params = "category", {"url": category_url}
+        params.update(sort="popularity" if weekly else "recency_desc", in_stock="true", fresh="1", raw="0")
         before = len(results)
         for page in (1, 2):
             response = requests.get(
@@ -72,7 +96,7 @@ def fetch_listings(key, categories, weekly):
                 raise RuntimeError("Invalid listing response")
             if payload.get("credits_used") != 1 or payload.get("cached") is not False:
                 raise RuntimeError("Unexpected listing cost or cached response")
-            if endpoint == "category" and payload.get("sid", params["sid"]) != params["sid"]:
+            if endpoint == "category" and payload.get("sid") != expected_sid:
                 raise RuntimeError("Unexpected category")
             for item in payload["products"]:
                 row = normalize(item, category, weekly)

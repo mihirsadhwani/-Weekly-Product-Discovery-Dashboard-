@@ -66,7 +66,7 @@ def normalize(item, category, weekly):
                 scraped_at=datetime.now(timezone.utc).isoformat())
 
 
-def fetch_listings(key, categories, weekly):
+def fetch_listings(key, categories, weekly, budget=None):
     results = {}
     for category, url in categories.items():
         query = parse_qs(urlsplit(url).query)
@@ -84,11 +84,14 @@ def fetch_listings(key, categories, weekly):
         params.update(sort="popularity" if weekly else "recency_desc", in_stock="true", fresh="1", raw="0")
         before = len(results)
         for page in (1, 2):
-            response = requests.get(
-                "https://api.api.sh/flipkart/v1/" + endpoint,
-                params={**params, "page": page}, headers={"x-api-key": key},
-                timeout=120, allow_redirects=False,
-            )
+            if budget is not None:
+                response = budget.get(endpoint, key, {**params, "page": page})
+            else:
+                response = requests.get(
+                    "https://api.api.sh/flipkart/v1/" + endpoint,
+                    params={**params, "page": page}, headers={"x-api-key": key},
+                    timeout=120, allow_redirects=False,
+                )
             if response.status_code != 200:
                 raise RuntimeError(f"API.SH {category}: HTTP {response.status_code}")
             payload = response.json()
@@ -108,3 +111,4 @@ def fetch_listings(key, categories, weekly):
                 break
         print(f"{category}: {len(results)-before} unique products, {page} listing call(s)")
     return list(results.values())
+

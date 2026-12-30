@@ -27,7 +27,7 @@ from listing_guard import limited_listing, product_id, validated_rows
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent.parent / 'phase2_analysis'))
-from quick_analyzer import analyze_products, load_cached_analyses
+from quick_analyzer import analyze_products, load_cached_analyses, cached_review_analysis
 
 sys.path.insert(0, str(Path(__file__).parent.parent / 'phase3_final_output'))
 from trend_analyzer import analyze_trends
@@ -746,7 +746,9 @@ def scrape_deals() -> list[dict]:
     key = os.environ.get('APISH_KEY', '').strip()
     if key:
         from structured_listings import fetch_listings
-        products = fetch_listings(key, DEAL_CATEGORY_URLS, weekly=True)
+        from review_budget import Budget, collect_reviews
+        budget = Budget(weekly=True)
+        products = fetch_listings(key, DEAL_CATEGORY_URLS, weekly=True, budget=budget)
     else:
         products = _legacy_listings()
 
@@ -792,36 +794,41 @@ def scrape_deals() -> list[dict]:
     print(f'\nTotal deal stubs: {len(products)} — fetching reviews for top {len(_review_candidates)}...')
 
     # Phase B: reviews via Playwright (15s page timeout prevents hangs)
-    with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            args=['--disable-blink-features=AutomationControlled', '--no-sandbox', '--disable-dev-shm-usage'],
-        )
-        context = browser.new_context(
-            user_agent=random.choice(USER_AGENTS),
-            locale='en-IN',
-            timezone_id='Asia/Kolkata',
-            viewport={'width': 1280, 'height': 900},
-            extra_http_headers={
-                'Accept-Language': 'en-IN,en;q=0.9',
-                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-            },
-        )
-        rev_page = context.new_page()
-        rev_page.set_default_timeout(15000)  # 15s per page — skip hangers
-        for i, product in enumerate(_review_candidates, 1):
-            try:
-                reviews, _, __ = _scrape_reviews(rev_page, product['flipkart_url'])
-                product['_reviews'] = reviews
-
-                price_str    = f"₹{product.get('price', '?')}"
-                discount_str = f"{product.get('discount_percent', '?')}% off"
-                print(f'  [{i}/{len(_review_candidates)}] {price_str} {discount_str} | {product["name"][:35]} -> {len(reviews)} reviews')
-            except Exception as e:
-                product['_reviews'] = []
-                print(f'  [{i}/{len(_review_candidates)}] review error: {e}')
-            time.sleep(0.2)
-        browser.close()
+    out_dir = Path(__file__).parent.parent / 'output'
+    cache = load_cached_analyses(out_dir / 'deals_backup.json', out_dir / 'products.json', out_dir / 'fresh_finds.json')
+    if key:
+        collect_reviews(_review_candidates, cache, key, budget, cached_review_analysis)
+    else:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(
+                headless=True,
+                args=['--disable-blink-features=AutomationControlled', '--no-sandbox', '--disable-dev-shm-usage'],
+            )
+            context = browser.new_context(
+                user_agent=random.choice(USER_AGENTS),
+                locale='en-IN',
+                timezone_id='Asia/Kolkata',
+                viewport={'width': 1280, 'height': 900},
+                extra_http_headers={
+                    'Accept-Language': 'en-IN,en;q=0.9',
+                    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                },
+            )
+            rev_page = context.new_page()
+            rev_page.set_default_timeout(15000)  # 15s per page — skip hangers
+            for i, product in enumerate(_review_candidates, 1):
+                try:
+                    reviews, _, __ = _scrape_reviews(rev_page, product['flipkart_url'])
+                    product['_reviews'] = reviews
+    
+                    price_str    = f"₹{product.get('price', '?')}"
+                    discount_str = f"{product.get('discount_percent', '?')}% off"
+                    print(f'  [{i}/{len(_review_candidates)}] {price_str} {discount_str} | {product["name"][:35]} -> {len(reviews)} reviews')
+                except Exception as e:
+                    product['_reviews'] = []
+                    print(f'  [{i}/{len(_review_candidates)}] review error: {e}')
+                time.sleep(0.2)
+            browser.close()
 
     # Re-filter after Phase B — listing page prices are used as-is, so re-check bounds
     before_b = len(products)
@@ -835,8 +842,6 @@ def scrape_deals() -> list[dict]:
 
     # Phase C: AI analysis — batched, and skipped for products analysed on earlier runs
     print('\nRunning AI analysis...')
-    out_dir = Path(__file__).parent.parent / 'output'
-    cache = load_cached_analyses(out_dir / 'deals_backup.json', out_dir / 'products.json', out_dir / 'fresh_finds.json')
     results, hits, sent = analyze_products(products, cache)
     for product, qa in zip(products, results):
         has_score = (qa or {}).get('quick_score', 0) > 0
@@ -976,3 +981,4 @@ if __name__ == '__main__':
     if not result:
         print('ERROR: 0 deals scraped — exiting with code 1')
         sys.exit(1)
+

@@ -772,7 +772,7 @@ def scrape_deals() -> list[dict]:
     if filtered:
         print(f'Filtered {filtered} bogus products (wrong name / price too low / fake discount)')
 
-    products = validated_rows(products, DEAL_CATEGORY_URLS, 1)
+    products = validated_rows(products, DEAL_CATEGORY_URLS, 10 if key else 1)
     if len(products) < 20:
         raise RuntimeError('Too few verified deals to replace the last snapshot.')
 

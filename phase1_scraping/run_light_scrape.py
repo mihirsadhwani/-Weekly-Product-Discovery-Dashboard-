@@ -22,7 +22,7 @@ from listing_guard import limited_listing, product_id, validated_rows
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent.parent / 'phase2_analysis'))
-from quick_analyzer import analyze_products, load_cached_analyses, cached_review_analysis
+from quick_analyzer import analyze_products, load_cached_analyses, cached_review_analysis, save_review_cache
 
 from config import CATEGORY_URLS, DELAY_MIN, DELAY_MAX, USER_AGENTS
 
@@ -344,7 +344,7 @@ def scrape_light() -> list[dict]:
 
     # Phase B: visit each product page for reviews (needs Playwright)
     out_dir = Path(__file__).parent.parent / 'output'
-    cache = load_cached_analyses(out_dir / 'deals_backup.json', out_dir / 'products.json', out_dir / 'fresh_finds.json')
+    cache = load_cached_analyses(out_dir / 'review_cache.json', out_dir / 'deals_backup.json', out_dir / 'products.json', out_dir / 'fresh_finds.json')
     if key:
         collect_reviews(products, cache, key, budget, cached_review_analysis)
     else:
@@ -416,6 +416,8 @@ def scrape_light() -> list[dict]:
 
     with open(output_path, 'w', encoding='utf-8') as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
+
+    save_review_cache(out_dir / 'review_cache.json', cache, products)
 
     print(f'\nDone: {len(products)} products fetched this run, {analyzed} with AI analysis')
     print(f'Saved: {output_path}')

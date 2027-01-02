@@ -107,6 +107,41 @@ class Integration(unittest.TestCase):
         result,_,sent=qa.analyze_products([p],{})
         self.assertEqual(sent,0);self.assertEqual(result[0]['quick_score'],0)
         self.assertEqual(result[0]['analysis_basis'],'insufficient_reviews')
+    def test_persistent_cache_across_days(self):
+        daily.scrape_light()
+        cache_file = OUT/'review_cache.json'
+        cache = qa.load_cached_analyses(cache_file)
+        self.assertEqual(len(cache),12)
+        (OUT/'fresh_finds.json').unlink()
+        daily.scrape_light()
+        self.assertEqual(len(qa.load_cached_analyses(cache_file)),24)
+        self.assertGreaterEqual(sum(p['quick_analysis']['quick_score'] == 84 for p in read('fresh_finds.json')['products']),24)
+        self.assertEqual(requests.get.call_count,32)
+
+    def test_price_observation_store_survives_missing_week(self):
+        from observation_store import load_observations, save_observations
+        from listing_guard import product_id
+        from datetime import date, timedelta
+        old=(date.today()-timedelta(days=14)).isoformat()
+        now=date.today().isoformat()
+        p=dict(product_id='P',flipkart_url='https://www.flipkart.com/p/itm?pid=P',
+               data_provenance='observed_listing_v1',price=1000,scraped_at=old,
+               price_history=[{'week':old,'price':1000}])
+        save_observations(OUT,{},[p],product_id)
+        prior=load_observations(OUT,product_id)
+        self.assertEqual(prior[product_id(p)]['price'],1000)
+        save_observations(OUT,prior,[],product_id)
+        new={**p,'price':800,'scraped_at':now}
+        backfill_rating_and_reviews(new,load_observations(OUT,product_id)[product_id(p)])
+        self.assertEqual(new['price_change_pct'],-20)
+        self.assertEqual(len(new['price_history']),2)
+        save_observations(OUT,prior,[new],product_id)
+        self.assertEqual(load_observations(OUT,product_id)[product_id(p)]['price'],800)
+        # Unverified historical stock must not become trusted price evidence.
+        legacy={**p,'flipkart_url':'https://www.flipkart.com/p/itm?pid=LEGACY','data_provenance':'legacy'}
+        save_observations(OUT,{},[legacy],product_id)
+        self.assertEqual(load_observations(OUT,product_id),{})
+
     def test_credit_budget(self):
         from review_budget import Budget, DAILY_CAP, WEEKLY_CAP
         self.assertEqual(31*DAILY_CAP+5*WEEKLY_CAP,896)

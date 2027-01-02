@@ -14,9 +14,17 @@ on:
           - daily
           - weekly
 
+permissions:
+  contents: write
+concurrency:
+  group: product-pipeline-main
+  cancel-in-progress: false
+
 jobs:
   pipeline:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
@@ -30,8 +38,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          pip install playwright groq google-genai beautifulsoup4 requests[socks] pymongo dnspython
-          playwright install chromium --with-deps
+          pip install playwright groq google-genai beautifulsoup4 requests pymongo dnspython
 
       - name: Determine run mode
         id: mode
@@ -43,21 +50,6 @@ jobs:
           else
             echo "mode=daily" >> $GITHUB_OUTPUT
           fi
-
-      - name: Start Tor proxy
-        run: |
-          sudo apt-get install -y tor
-          printf "\nControlPort 9051\nCookieAuthentication 0\nExitNodes {in}\n" | sudo tee -a /etc/tor/torrc
-          sudo service tor restart
-          # Tor needs a while to build circuits; wait until traffic actually exits through it.
-          for i in 1 2 3 4 5 6; do
-            sleep 20
-            if curl -s --socks5-hostname 127.0.0.1:9050 --max-time 20 https://check.torproject.org/api/ip \
-                 | python3 -c "import sys,json; d=json.load(sys.stdin); print('Tor IP:', d.get('IP'), '| IsTor:', d.get('IsTor')); sys.exit(0 if d.get('IsTor') else 1)"; then
-              break
-            fi
-            echo "Tor not ready (attempt $i/6)"
-          done
 
       - name: Fetch existing data for accumulation
         run: |
@@ -79,14 +71,28 @@ jobs:
             cp phase4_frontend/public/data/products_previous.json output/products_previous.json
           fi
 
+          for f in review_cache.json price_observations.json; do
+            if [ -f "phase4_frontend/public/data/$f" ]; then
+              cp "phase4_frontend/public/data/$f" "output/$f"
+            fi
+          done
+
       - name: Run pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           APISH_KEY: ${{ secrets.APISH_KEY }}
-          SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
           MONGODB_URI: ${{ github.ref == 'refs/heads/main' && secrets.MONGODB_URI || '' }}
-        run: python phase5_automation/scheduler.py --mode ${{ steps.mode.outputs.mode }}
+        run: |
+          if [ -z "$APISH_KEY" ]; then
+            echo "::error::API.SH secret missing; preserving existing data"
+            exit 1
+          fi
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Gemini secret missing; preserving existing data"
+            exit 1
+          fi
+          python phase5_automation/scheduler.py --mode ${{ steps.mode.outputs.mode }}
 
       - name: Copy data to frontend public/data
         run: |
@@ -97,7 +103,7 @@ jobs:
           else
             echo "Skipping fresh_finds.json - 0 products scraped"
           fi
-          for f in products.json products_previous.json trends.json deals_finds.json deals_backup.json; do
+          for f in products.json products_previous.json trends.json deals_finds.json deals_backup.json review_cache.json price_observations.json; do
             if [ -f "output/$f" ] && python -c "import json,sys; d=json.load(open('output/$f')); sys.exit(0 if len(d)>0 else 1)" 2>/dev/null; then
               cp "output/$f" "phase4_frontend/public/data/$f"
               echo "Copied $f"

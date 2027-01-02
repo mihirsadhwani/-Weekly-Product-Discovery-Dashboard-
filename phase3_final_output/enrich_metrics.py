@@ -89,16 +89,28 @@ def backfill_rating_and_reviews(p: dict, previous: dict | None = None) -> None:
     points = []
     if previous and previous.get("data_provenance") == "observed_listing_v1" and not previous.get("from_backup"):
         old_date, old_price = str(previous.get("scraped_at") or "")[:10], previous.get("price")
-        if old_date and old_date < today and old_price and old_price > 0:
+        if old_date and old_date <= today and old_price and old_price > 0:
             points = [pt for pt in previous.get("price_history", []) if pt.get("week", "") < today and pt.get("price", 0) > 0]
             if not points or points[-1]["week"] != old_date:
                 points.append({"week": old_date, "price": old_price})
-            p["previous_price"] = old_price
-            p["price_change"] = price - old_price
-            p["price_change_pct"] = round((price - old_price) / old_price * 100, 1)
-            if price < old_price:
-                p["first_observed_drop_date"] = today
+            if old_date < today:
+                p["previous_price"] = old_price
+                p["price_change"] = price - old_price
+                p["price_change_pct"] = round((price - old_price) / old_price * 100, 1)
+                if price < old_price:
+                    p["first_observed_drop_date"] = today
     points.append({"week": today, "price": price})
+    # Keep the latest observation per ISO week; reruns cannot invent additional weeks.
+    from datetime import date
+    by_week = {}
+    for pt in points:
+        try:
+            week = date.fromisoformat(pt["week"]).isocalendar()[:2]
+            if pt["price"] > 0:
+                by_week[week] = pt
+        except (KeyError, TypeError, ValueError):
+            continue
+    points = list(by_week.values())
     p["price_history"] = points[-6:]
     # A six-week statistic needs six genuinely observed, distinct weeks.
     if len(points) >= 6:

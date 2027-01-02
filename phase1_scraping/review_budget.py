@@ -47,9 +47,12 @@ def collect_reviews(products, cache, key, budget, cache_lookup):
     # Preserve category coverage: round-robin among products requiring fresh reviews.
     groups = defaultdict(deque)
     for p in products:
-        if p.get("review_count") == 0 or cache_lookup(p, cache):
+        if (p.get("review_count") is not None and p["review_count"] < 2) or cache_lookup(p, cache):
             continue
         groups[p["category"]].append(p)
+    # Prioritize products likely to have at least two actual reviews, within each category.
+    for category, items in groups.items():
+        groups[category] = deque(sorted(items, key=lambda p: p.get("review_count") or 0, reverse=True))
     errors = 0
     while budget.remaining and any(groups.values()):
         for items in groups.values():

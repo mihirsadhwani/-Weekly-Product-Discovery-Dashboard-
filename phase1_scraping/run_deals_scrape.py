@@ -27,7 +27,7 @@ from listing_guard import limited_listing, product_id, validated_rows
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent.parent / 'phase2_analysis'))
-from quick_analyzer import analyze_products, load_cached_analyses, cached_review_analysis
+from quick_analyzer import analyze_products, load_cached_analyses, cached_review_analysis, save_review_cache
 
 sys.path.insert(0, str(Path(__file__).parent.parent / 'phase3_final_output'))
 from trend_analyzer import analyze_trends
@@ -795,7 +795,7 @@ def scrape_deals() -> list[dict]:
 
     # Phase B: reviews via Playwright (15s page timeout prevents hangs)
     out_dir = Path(__file__).parent.parent / 'output'
-    cache = load_cached_analyses(out_dir / 'deals_backup.json', out_dir / 'products.json', out_dir / 'fresh_finds.json')
+    cache = load_cached_analyses(out_dir / 'review_cache.json', out_dir / 'deals_backup.json', out_dir / 'products.json', out_dir / 'fresh_finds.json')
     if key:
         collect_reviews(_review_candidates, cache, key, budget, cached_review_analysis)
     else:
@@ -880,15 +880,14 @@ def scrape_deals() -> list[dict]:
     week_start = (today - timedelta(days=today.weekday())).isoformat()
     try:
         from enrich_metrics import backfill_rating_and_reviews, compute_ba_metrics, sanitize_product_pricing
-        prior_path = out_dir / 'products.json'
-        prior = {}
-        if prior_path.exists():
-            prior = {product_id(p): p for p in json.loads(prior_path.read_text(encoding='utf-8')).get('products', [])}
+        from observation_store import load_observations, save_observations
+        prior = load_observations(out_dir, product_id)
         for p in products:
             p['data_provenance'] = 'observed_listing_v1'
             sanitize_product_pricing(p)
             backfill_rating_and_reviews(p, prior.get(product_id(p)))
         compute_ba_metrics(balanced)
+        save_observations(out_dir, prior, products, product_id)
     except Exception as _ba_err:
         print(f'  BA enrichment fallback: {_ba_err}')
         for p in balanced:
@@ -970,6 +969,8 @@ def scrape_deals() -> list[dict]:
             print('Trends saved to output/trends.json')
     except Exception as e:
         print(f'Trend analysis failed (non-fatal): {e}')
+
+    save_review_cache(out_dir / 'review_cache.json', cache, products)
 
     print(f'\nDone: {len(products)} deals scraped, {analyzed} with AI analysis')
     print(f'Top {len(balanced)} (balanced) saved to output/products.json')

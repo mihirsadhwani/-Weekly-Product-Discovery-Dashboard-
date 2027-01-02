@@ -211,7 +211,7 @@ def quick_analysis_batch(items: list[tuple[str, list[str]]]) -> list[dict]:
 
 def _pid(p):
     url = p.get("flipkart_url") or ""
-    return parse_qs(urlsplit(url).query).get("pid", [url])[0]
+    return p.get("product_id") or parse_qs(urlsplit(url).query).get("pid", [url])[0]
 
 
 def load_cached_analyses(*paths) -> dict[str, dict]:
@@ -231,6 +231,28 @@ def load_cached_analyses(*paths) -> dict[str, dict]:
             if qa.get("review_analyzed_at","") >= previous.get("review_analyzed_at",""):
                 cache[_pid(p)] = qa
     return cache
+
+
+def save_review_cache(path, cache, products):
+    """Persist only validated, still-fresh AI summaries; never store raw reviews."""
+    merged = dict(cache)
+    for p in products:
+        qa = p.get("quick_analysis") or {}
+        identity = _pid(p)
+        if identity and qa.get("analysis_basis") == "customer_reviews" and qa.get("quick_score", 0) > 0:
+            old = merged.get(identity, {})
+            if qa.get("review_analyzed_at", "") >= old.get("review_analyzed_at", ""):
+                merged[identity] = qa
+    rows = []
+    for identity, qa in merged.items():
+        if qa.get("review_count_at_analysis") is None:
+            continue
+        if cached_review_analysis({"product_id": identity, "review_count": qa["review_count_at_analysis"]}, merged):
+            rows.append({"product_id": identity, "quick_analysis": qa})
+    path = Path(path)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"products": rows}, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)
 
 
 def cached_review_analysis(p, cache):

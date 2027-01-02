@@ -12,6 +12,10 @@ export interface PricePrediction {
   confidence: 'high' | 'medium' | 'low'
   estimated_drop_pct: string
   timeframe: string
+  method?: 'observed_momentum_v1'
+  observation_count?: number
+  as_of?: string
+  calibrated?: boolean
 }
 
 export interface PriceHistoryPoint {
@@ -89,6 +93,8 @@ export interface Product {
   flipkart_url: string
   scraped_at: string | null
   analysis: ProductAnalysis
+  quick_analysis?: QuickAnalysis | null
+  ratings_count?: number | null
   is_vfm?: boolean
   vfm_score?: number
   price_prediction?: PricePrediction | null
@@ -121,6 +127,10 @@ export interface QuickAnalysis {
   top_pros: string[]
   top_con: string | null
   quick_verdict: 'Worth checking' | 'Wait for more data'
+  analysis_basis?: 'customer_reviews' | 'insufficient_reviews' | 'analysis_unavailable'
+  review_sample_size?: number
+  review_analyzed_at?: string
+  analysis_reused?: boolean
 }
 
 export interface FreshFind {
@@ -131,6 +141,9 @@ export interface FreshFind {
   flipkart_url: string
   scraped_at: string | null
   quick_analysis: QuickAnalysis | null
+  rating?: number | null
+  ratings_count?: number | null
+  review_count?: number | null
 }
 
 export interface FreshFindsData {

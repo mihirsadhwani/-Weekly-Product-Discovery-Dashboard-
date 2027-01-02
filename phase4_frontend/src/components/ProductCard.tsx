@@ -22,7 +22,7 @@ export default function ProductCard({ product, isInCompare, onToggleCompare }: P
   const { analysis } = product
   const meta = categoryMeta(product.category)
   const original = trustedOriginalPrice(product.price, product.original_price, product.discount_percent)
-  const analysed = analysis.quality_score > 0
+  const analysed = analysis.quality_score > 0 && product.quick_analysis?.analysis_basis === 'customer_reviews'
   const pehle = product.previous_price ?? product.price ?? 0
   const aaj = product.price ?? 0
   const priceDiff = aaj - pehle
@@ -81,6 +81,7 @@ export default function ProductCard({ product, isInCompare, onToggleCompare }: P
             </span>
           )}
         </div>
+        <p className="text-[11px] text-muted-foreground">{analysed ? `AI · ${product.quick_analysis?.review_sample_size ?? 0} review samples${product.quick_analysis?.analysis_reused && product.quick_analysis.review_analyzed_at ? ` · sampled ${product.quick_analysis.review_analyzed_at.slice(0, 10)}` : ''}` : 'Review analysis pending'}</p>
 
         <div className="mt-auto space-y-1 pt-1">
           <div className="flex flex-wrap items-baseline gap-x-2">

@@ -140,7 +140,7 @@ def sync_json_to_mongodb(data_dir: Path | None = None, mode: str = "manual_sync"
 
     # 1. Sync Weekly Deals (products.json) + append longitudinal price_history
     products_path = data_dir / "products.json"
-    if products_path.exists():
+    if mode != 'daily' and products_path.exists():
         payload = json.loads(products_path.read_text(encoding="utf-8"))
         products = payload.get("products", [])
         week_start = payload.get("week_start") or now_iso[:10]
@@ -186,7 +186,7 @@ def sync_json_to_mongodb(data_dir: Path | None = None, mode: str = "manual_sync"
 
     # 2. Sync Daily Fresh Finds (fresh_finds.json)
     fresh_path = data_dir / "fresh_finds.json"
-    if fresh_path.exists():
+    if mode != 'weekly' and fresh_path.exists():
         payload = json.loads(fresh_path.read_text(encoding="utf-8"))
         fresh_products = payload.get("products", [])
         fresh_ops = []
@@ -202,7 +202,7 @@ def sync_json_to_mongodb(data_dir: Path | None = None, mode: str = "manual_sync"
 
     # 3. Sync Weekly Trends (trends.json)
     trends_path = data_dir / "trends.json"
-    if trends_path.exists():
+    if mode != 'daily' and trends_path.exists():
         trends_doc = json.loads(trends_path.read_text(encoding="utf-8"))
         if trends_doc:
             gen_at = trends_doc.get("generated_at") or now_iso

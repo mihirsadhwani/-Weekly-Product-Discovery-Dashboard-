@@ -23,10 +23,11 @@ from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+from listing_guard import limited_listing, product_id, validated_rows
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent.parent / 'phase2_analysis'))
-from quick_analyzer import analyze_products, load_cached_analyses
+from quick_analyzer import analyze_products, load_cached_analyses, cached_review_analysis, save_review_cache
 
 sys.path.insert(0, str(Path(__file__).parent.parent / 'phase3_final_output'))
 from trend_analyzer import analyze_trends
@@ -154,10 +155,10 @@ def _parse_listing_html(html: str, category: str) -> list[dict]:
         ('div', {'class': 'yKfJKb'}),
     ]:
         cards = soup.find_all(sel, attrs)
-        if len(cards) > 3:
+        if cards:
             break
 
-    for card in cards[:12]:
+    for card in cards:
         try:
             name_el = (
                 card.find('div', class_='RG5Slk') or card.find('a', class_='atJtCj') or
@@ -193,26 +194,28 @@ def _parse_listing_html(html: str, category: str) -> list[dict]:
                 card.find('div', class_='yRaY8j') or card.find('div', class_='_3I9_wc') or
                 card.find('div', class_='_2p6los') or card.find('div', class_='_30jeq3 _1_WHN1')
             )
-            original_text = original_el.get_text(strip=True) if original_el else ''
-            original_price = int(''.join(filter(str.isdigit, original_text))) if original_text else None
-
-            discount_el = (
-                card.find('div', class_='UkUFwK') or card.find('div', class_='_3Ay6Sb') or
-                card.find('div', class_='VGWI6F') or card.find('div', class_='_3xFhiH')
-            )
-            discount_percent = None
-            if discount_el:
-                d_text = discount_el.get_text(strip=True)
-                digits = ''.join(filter(str.isdigit, d_text.split('%')[0]))
-                if digits:
-                    discount_percent = int(digits)
-            if discount_percent is None and price and original_price and original_price > price:
-                discount_percent = round((original_price - price) / original_price * 100)
-
-            original_price = _sane_original_price(price, original_price, discount_percent)
-
-            if not discount_percent or discount_percent < 5:
+            if not price:
                 continue
+            # Avoid gluing an adjacent discount badge to the printed MRP.
+            original_text = original_el.get_text(' ', strip=True) if original_el else ''
+            mrp_match = re.search(r'^(?:₹\s*)?([\d,]+)', original_text)
+            original_price = int(mrp_match[1].replace(',', '')) if mrp_match else None
+            # Only accept an adjacent price pair and badge if their math agrees.
+            # Never take the lowest price on the card (could be EMI/exchange).
+            text = card.get_text(' ', strip=True)
+            pair = re.search(r'₹\s*([\d,]+)\s+₹\s*([\d,]+)\s+(\d{1,2})\s*%\s*off\b', text, re.I)
+            discount_percent = None
+            if pair and int(pair[1].replace(',', '')) == price:
+                original_price = int(pair[2].replace(',', ''))
+                discount_percent = int(pair[3])
+            if not original_price or original_price <= price:
+                continue
+            actual = 100 * (original_price - price) / original_price
+            if discount_percent is not None and abs(discount_percent - actual) > 1:
+                continue
+            if actual < 5:
+                continue
+            discount_percent = discount_percent or round(actual)
 
             rating_el = (
                 card.find('div', class_='XQDdHH') or card.find('span', class_='Y1HWO0') or
@@ -231,9 +234,9 @@ def _parse_listing_html(html: str, category: str) -> list[dict]:
             )
             review_count = None
             if review_el:
-                r_text = review_el.get_text(strip=True).replace(',', '').replace('(', '').replace(')', '')
-                digits = ''.join(filter(str.isdigit, r_text))
-                review_count = int(digits) if digits else None
+                r_text = review_el.get_text(' ', strip=True).replace(',', '')
+                count = re.search(r'(\d+)\s+reviews?\b', r_text, re.I)
+                review_count = int(count[1]) if count else None
 
             img_el = card.find('img')
             image_url = img_el.get('src') if img_el else None
@@ -512,12 +515,8 @@ def _fetch_deals_listing(url: str, category: str, via_tor: bool = False, scraper
     }
 
     if scraperapi_key:
-        fetch_url = 'http://api.scraperapi.com'
-        params = {'api_key': scraperapi_key, 'url': url, 'country_code': 'in'}
-        req_headers = {}
-        proxies = None
-        timeout = 60
-    elif via_tor:
+        return _parse_listing_html(limited_listing(url, scraperapi_key), category)
+    if via_tor:
         fetch_url = url
         params = {}
         req_headers = headers
@@ -629,9 +628,7 @@ def _map_analysis(qa: dict | None) -> dict:
 # Main
 # ---------------------------------------------------------------------------
 
-def scrape_deals() -> list[dict]:
-    """Weekly deals scrape: listings → reviews → AI analysis → products.json."""
-
+def _legacy_listings() -> list[dict]:
     scraperapi_key = os.environ.get('SCRAPERAPI_KEY', '')
 
     # Phase A: fetch listing pages
@@ -740,6 +737,20 @@ def scrape_deals() -> list[dict]:
             stubs = _fetch_deals_listing(url, category, scraperapi_key=scraperapi_key)
             products.extend(stubs)
             time.sleep(random.uniform(1.0, 2.0))
+    return products
+
+
+def scrape_deals() -> list[dict]:
+    """Weekly deals scrape: listings → reviews → AI analysis → products.json."""
+
+    key = os.environ.get('APISH_KEY', '').strip()
+    if key:
+        from structured_listings import fetch_listings
+        from review_budget import Budget, collect_reviews
+        budget = Budget(weekly=True)
+        products = fetch_listings(key, DEAL_CATEGORY_URLS, weekly=True, budget=budget)
+    else:
+        products = _legacy_listings()
 
     if not products:
         print('No deals found.')
@@ -763,6 +774,10 @@ def scrape_deals() -> list[dict]:
     if filtered:
         print(f'Filtered {filtered} bogus products (wrong name / price too low / fake discount)')
 
+    products = validated_rows(products, DEAL_CATEGORY_URLS, 10 if key else 1)
+    if len(products) < 20:
+        raise RuntimeError('Too few verified deals to replace the last snapshot.')
+
     # Pre-balance before Phase B: only fetch reviews for top 15 per category (max 120 total).
     # Fetching reviews for 194 raw products took 4+ hours; this caps it at ~40 min.
     _pre_seen: dict[str, int] = {}
@@ -779,36 +794,41 @@ def scrape_deals() -> list[dict]:
     print(f'\nTotal deal stubs: {len(products)} — fetching reviews for top {len(_review_candidates)}...')
 
     # Phase B: reviews via Playwright (15s page timeout prevents hangs)
-    with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            args=['--disable-blink-features=AutomationControlled', '--no-sandbox', '--disable-dev-shm-usage'],
-        )
-        context = browser.new_context(
-            user_agent=random.choice(USER_AGENTS),
-            locale='en-IN',
-            timezone_id='Asia/Kolkata',
-            viewport={'width': 1280, 'height': 900},
-            extra_http_headers={
-                'Accept-Language': 'en-IN,en;q=0.9',
-                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-            },
-        )
-        rev_page = context.new_page()
-        rev_page.set_default_timeout(15000)  # 15s per page — skip hangers
-        for i, product in enumerate(_review_candidates, 1):
-            try:
-                reviews, _, __ = _scrape_reviews(rev_page, product['flipkart_url'])
-                product['_reviews'] = reviews
-
-                price_str    = f"₹{product.get('price', '?')}"
-                discount_str = f"{product.get('discount_percent', '?')}% off"
-                print(f'  [{i}/{len(_review_candidates)}] {price_str} {discount_str} | {product["name"][:35]} -> {len(reviews)} reviews')
-            except Exception as e:
-                product['_reviews'] = []
-                print(f'  [{i}/{len(_review_candidates)}] review error: {e}')
-            time.sleep(0.2)
-        browser.close()
+    out_dir = Path(__file__).parent.parent / 'output'
+    cache = load_cached_analyses(out_dir / 'review_cache.json', out_dir / 'deals_backup.json', out_dir / 'products.json', out_dir / 'fresh_finds.json')
+    if key:
+        collect_reviews(_review_candidates, cache, key, budget, cached_review_analysis)
+    else:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(
+                headless=True,
+                args=['--disable-blink-features=AutomationControlled', '--no-sandbox', '--disable-dev-shm-usage'],
+            )
+            context = browser.new_context(
+                user_agent=random.choice(USER_AGENTS),
+                locale='en-IN',
+                timezone_id='Asia/Kolkata',
+                viewport={'width': 1280, 'height': 900},
+                extra_http_headers={
+                    'Accept-Language': 'en-IN,en;q=0.9',
+                    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                },
+            )
+            rev_page = context.new_page()
+            rev_page.set_default_timeout(15000)  # 15s per page — skip hangers
+            for i, product in enumerate(_review_candidates, 1):
+                try:
+                    reviews, _, __ = _scrape_reviews(rev_page, product['flipkart_url'])
+                    product['_reviews'] = reviews
+    
+                    price_str    = f"₹{product.get('price', '?')}"
+                    discount_str = f"{product.get('discount_percent', '?')}% off"
+                    print(f'  [{i}/{len(_review_candidates)}] {price_str} {discount_str} | {product["name"][:35]} -> {len(reviews)} reviews')
+                except Exception as e:
+                    product['_reviews'] = []
+                    print(f'  [{i}/{len(_review_candidates)}] review error: {e}')
+                time.sleep(0.2)
+            browser.close()
 
     # Re-filter after Phase B — listing page prices are used as-is, so re-check bounds
     before_b = len(products)
@@ -822,8 +842,6 @@ def scrape_deals() -> list[dict]:
 
     # Phase C: AI analysis — batched, and skipped for products analysed on earlier runs
     print('\nRunning AI analysis...')
-    out_dir = Path(__file__).parent.parent / 'output'
-    cache = load_cached_analyses(out_dir / 'deals_backup.json', out_dir / 'products.json', out_dir / 'fresh_finds.json')
     results, hits, sent = analyze_products(products, cache)
     for product, qa in zip(products, results):
         has_score = (qa or {}).get('quick_score', 0) > 0
@@ -862,15 +880,14 @@ def scrape_deals() -> list[dict]:
     week_start = (today - timedelta(days=today.weekday())).isoformat()
     try:
         from enrich_metrics import backfill_rating_and_reviews, compute_ba_metrics, sanitize_product_pricing
-        prior_path = out_dir / 'products.json'
-        prior = {}
-        if prior_path.exists():
-            prior = {p.get('flipkart_url'): p for p in json.loads(prior_path.read_text(encoding='utf-8')).get('products', [])}
+        from observation_store import load_observations, save_observations
+        prior = load_observations(out_dir, product_id)
         for p in products:
             p['data_provenance'] = 'observed_listing_v1'
             sanitize_product_pricing(p)
-            backfill_rating_and_reviews(p, prior.get(p.get('flipkart_url')))
+            backfill_rating_and_reviews(p, prior.get(product_id(p)))
         compute_ba_metrics(balanced)
+        save_observations(out_dir, prior, products, product_id)
     except Exception as _ba_err:
         print(f'  BA enrichment fallback: {_ba_err}')
         for p in balanced:
@@ -892,19 +909,19 @@ def scrape_deals() -> list[dict]:
         for cat in DEAL_CATEGORY_URLS:
             have = len(by_cat.get(cat, []))
             if have < 10 and cat in backup_pool:
-                seen_hrefs = {p['flipkart_url'] for p in by_cat.get(cat, [])}
+                seen_ids = {product_id(p) for p in balanced}
                 added = 0
                 for bp in backup_pool[cat]:
                     if have + added >= 10:
                         break
-                    if bp.get('flipkart_url') not in seen_hrefs:
+                    if product_id(bp) not in seen_ids:
                         filled = dict(bp, from_backup=True)
                         backfill_rating_and_reviews(filled)
                         filled['is_vfm'] = False
                         filled['vfm_score'] = 0
                         filled['price_prediction'] = None
                         balanced.append(filled)
-                        seen_hrefs.add(bp['flipkart_url'])
+                        seen_ids.add(product_id(bp))
                         added += 1
                 if added:
                     print(f'  Backup top-up {cat}: +{added} (total: {have + added})')
@@ -953,6 +970,8 @@ def scrape_deals() -> list[dict]:
     except Exception as e:
         print(f'Trend analysis failed (non-fatal): {e}')
 
+    save_review_cache(out_dir / 'review_cache.json', cache, products)
+
     print(f'\nDone: {len(products)} deals scraped, {analyzed} with AI analysis')
     print(f'Top {len(balanced)} (balanced) saved to output/products.json')
     return balanced
@@ -963,3 +982,4 @@ if __name__ == '__main__':
     if not result:
         print('ERROR: 0 deals scraped — exiting with code 1')
         sys.exit(1)
+

@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT_DIR / "phase3_final_output"))
 
 from quick_analyzer import analyze_products, load_cached_analyses  # noqa: E402
 from trend_analyzer import analyze_trends  # noqa: E402
+from price_forecast import forecast_price_drop  # noqa: E402
 
 
 def sanitize_product_pricing(p: dict) -> bool:
@@ -89,16 +90,28 @@ def backfill_rating_and_reviews(p: dict, previous: dict | None = None) -> None:
     points = []
     if previous and previous.get("data_provenance") == "observed_listing_v1" and not previous.get("from_backup"):
         old_date, old_price = str(previous.get("scraped_at") or "")[:10], previous.get("price")
-        if old_date and old_date < today and old_price and old_price > 0:
+        if old_date and old_date <= today and old_price and old_price > 0:
             points = [pt for pt in previous.get("price_history", []) if pt.get("week", "") < today and pt.get("price", 0) > 0]
             if not points or points[-1]["week"] != old_date:
                 points.append({"week": old_date, "price": old_price})
-            p["previous_price"] = old_price
-            p["price_change"] = price - old_price
-            p["price_change_pct"] = round((price - old_price) / old_price * 100, 1)
-            if price < old_price:
-                p["first_observed_drop_date"] = today
+            if old_date < today:
+                p["previous_price"] = old_price
+                p["price_change"] = price - old_price
+                p["price_change_pct"] = round((price - old_price) / old_price * 100, 1)
+                if price < old_price:
+                    p["first_observed_drop_date"] = today
     points.append({"week": today, "price": price})
+    # Keep the latest observation per ISO week; reruns cannot invent additional weeks.
+    from datetime import date
+    by_week = {}
+    for pt in points:
+        try:
+            week = date.fromisoformat(pt["week"]).isocalendar()[:2]
+            if pt["price"] > 0:
+                by_week[week] = pt
+        except (KeyError, TypeError, ValueError):
+            continue
+    points = list(by_week.values())
     p["price_history"] = points[-6:]
     # A six-week statistic needs six genuinely observed, distinct weeks.
     if len(points) >= 6:
@@ -184,17 +197,7 @@ def compute_ba_metrics(products: list[dict]) -> list[dict]:
         p["vfm_score"] = vfm_score
         p["is_vfm"] = is_vfm
 
-        # Price drop prediction based on category price-band saturation & relative overpricing
-        same_cat = by_cat.get(cat, [])
-        saturation = sum(
-            1 for q in same_cat if q.get("price") and price and abs(q["price"] - price) / price <= 0.22
-        )
-        is_overpriced = price > stats["avg_price"] * 1.10 and quality < stats["avg_quality"] + 2
-        high_mrp_room = (p.get("discount_percent") or 0) < 25 and price > stats["median_price"]
-
-        pred_score = (1 if saturation >= 3 else 0) + (1 if saturation >= 5 else 0) + (1 if is_overpriced else 0) + (1 if high_mrp_room else 0)
-        # No calibrated prediction model or backtest exists.
-        p["price_prediction"] = None
+        p["price_prediction"] = forecast_price_drop(p)
 
     # 2. Peer Comparisons (top 2 closest price rivals in the same category)
     for p in products:

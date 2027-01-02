@@ -8,6 +8,8 @@ import os
 import time
 import logging
 from pathlib import Path
+from datetime import datetime, timezone, timedelta
+from urllib.parse import parse_qs, urlsplit
 
 logger = logging.getLogger(__name__)
 
@@ -160,17 +162,18 @@ def _gemini_batch(batch: list[tuple[str, list[str]]]) -> list[dict] | None:
             text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
             data = json.loads(text)
             if isinstance(data, list):
-                if len(data) == len(batch):
-                    return [_clean_item(d) for d in data]
-                # Map by idx if the model dropped or merged one item
                 aligned = [_fallback() for _ in batch]
-                for pos, d in enumerate(data):
-                    if isinstance(d, dict):
-                        target_idx = d.get("idx", pos)
-                        if isinstance(target_idx, int) and 0 <= target_idx < len(batch):
-                            aligned[target_idx] = _clean_item(d)
-                        elif pos < len(batch):
-                            aligned[pos] = _clean_item(d)
+                seen = set()
+                for d in data:
+                    if not isinstance(d, dict):
+                        continue
+                    idx = d.get("idx")
+                    if type(idx) is int and 0 <= idx < len(batch):
+                        if idx in seen:
+                            aligned[idx] = _fallback()
+                        else:
+                            aligned[idx] = _clean_item(d)
+                        seen.add(idx)
                 return aligned
             logger.error("Gemini batch returned unexpected shape (%s items for %s)", len(data), len(batch))
             return None
@@ -207,52 +210,92 @@ def quick_analysis_batch(items: list[tuple[str, list[str]]]) -> list[dict]:
     return results
 
 
+def _pid(p):
+    url = p.get("flipkart_url") or ""
+    return p.get("product_id") or parse_qs(urlsplit(url).query).get("pid", [url])[0]
+
+
 def load_cached_analyses(*paths) -> dict[str, dict]:
-    """Map product URL -> earlier real analysis, so unchanged products are never paid for twice."""
-    cache: dict[str, dict] = {}
+    """Cache only review-backed AI outputs, keyed by canonical product ID."""
+    cache = {}
     for path in paths:
         try:
-            with open(path, encoding="utf-8") as f:
-                data = json.load(f)
-        except Exception:
+            data = json.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
             continue
         products = data.get("products", data) if isinstance(data, dict) else data
         for p in products if isinstance(products, list) else []:
             qa = p.get("quick_analysis") or {}
-            if p.get("flipkart_url") and (qa.get("quick_score") or 0) > 0:
-                cache[p["flipkart_url"]] = qa
+            if p.get("from_backup") or not _pid(p) or qa.get("analysis_basis") != "customer_reviews" or not (qa.get("quick_score") or 0) > 0:
+                continue
+            previous = cache.get(_pid(p), {})
+            if qa.get("review_analyzed_at","") >= previous.get("review_analyzed_at",""):
+                cache[_pid(p)] = qa
     return cache
 
 
+def save_review_cache(path, cache, products):
+    """Persist only validated, still-fresh AI summaries; never store raw reviews."""
+    merged = dict(cache)
+    for p in products:
+        qa = p.get("quick_analysis") or {}
+        identity = _pid(p)
+        if identity and qa.get("analysis_basis") == "customer_reviews" and qa.get("quick_score", 0) > 0:
+            old = merged.get(identity, {})
+            if qa.get("review_analyzed_at", "") >= old.get("review_analyzed_at", ""):
+                merged[identity] = qa
+    rows = []
+    for identity, qa in merged.items():
+        if qa.get("review_count_at_analysis") is None:
+            continue
+        if cached_review_analysis({"product_id": identity, "review_count": qa["review_count_at_analysis"]}, merged):
+            rows.append({"product_id": identity, "quick_analysis": qa})
+    path = Path(path)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"products": rows}, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)
+
+
+def cached_review_analysis(p, cache):
+    qa = cache.get(_pid(p))
+    if not qa or qa.get("analysis_basis") != "customer_reviews":
+        return None
+    current, sampled = p.get("review_count"), qa.get("review_count_at_analysis")
+    if type(current) is not int or type(sampled) is not int or current < sampled:
+        return None
+    growth = current - sampled
+    # Reuse dated review samples for mature products only after minor review growth.
+    if growth and (sampled < 20 or growth > max(1, int(sampled * 0.05))):
+        return None
+    try:
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(qa["review_analyzed_at"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return qa if timedelta(0) <= age <= timedelta(days=14) else None
+
+
 def analyze_products(products: list[dict], cache: dict[str, dict]) -> tuple[list[dict], int, int]:
-    """Attach quick analysis to each product (pops `_reviews`).
-
-    Returns (analyses aligned with products, cache hits, products sent to the model).
-    """
-    results: list[dict | None] = [None] * len(products)
-    pending: list[tuple[int, tuple[str, list[str]]]] = []
+    """Use actual reviews only; unreviewed listings keep a transparent fallback."""
+    results = [_fallback() for _ in products]
+    pending = []
     hits = 0
-
     for i, p in enumerate(products):
         reviews = p.pop("_reviews", [])
-        cached = cache.get(p.get("flipkart_url", ""))
+        cached = cached_review_analysis(p, cache)
         if cached:
-            results[i] = cached
+            results[i] = {**cached, "analysis_reused": True}
             hits += 1
-        else:
-            if len(reviews) < MIN_REVIEWS:
-                meta_lines = [
-                    f"Category: {p.get('category', 'General')}, Price: Rs.{p.get('price', 'N/A')}, "
-                    f"MRP: Rs.{p.get('original_price') or p.get('price', 'N/A')}, "
-                    f"Discount: {p.get('discount_percent') or 0}% off",
-                    f"Customer Rating: {p.get('rating') or 'Newly launched / unrated'} ({p.get('review_count') or 'early'} ratings) — "
-                    f"assess value-for-money and typical buyer pros/cons for {p.get('name', '')[:70]}",
-                ]
-                reviews = list(reviews) + meta_lines
+        elif len(reviews) >= MIN_REVIEWS:
             pending.append((i, (p["name"], reviews)))
-
+        else:
+            results[i]["analysis_basis"] = "insufficient_reviews"
     fresh = quick_analysis_batch([item for _, item in pending])
-    for (i, _), qa in zip(pending, fresh):
+    for (i, (_, reviews)), qa in zip(pending, fresh):
+        if qa.get("quick_score", 0) > 0:
+            qa.update(analysis_basis="customer_reviews", analysis_reused=False, review_sample_size=len(reviews),
+                      review_count_at_analysis=products[i].get("review_count"),
+                      review_analyzed_at=datetime.now(timezone.utc).isoformat())
+        else:
+            qa["analysis_basis"] = "analysis_unavailable"
         results[i] = qa
-    sent = sum(1 for _, (_, reviews) in pending if len(reviews) >= MIN_REVIEWS)
-    return results, hits, sent  # type: ignore[return-value]
+    return results, hits, len(pending)

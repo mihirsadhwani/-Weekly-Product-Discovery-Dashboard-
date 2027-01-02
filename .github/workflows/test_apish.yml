@@ -1,0 +1,92 @@
+name: API.SH isolated validation
+on:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: 'Run live tests (up to 96 API requests)'
+        type: boolean
+        default: false
+  push:
+    branches: ['test/structured-flipkart-listings']
+    paths:
+      - 'phase1_scraping/**'
+      - 'phase2_analysis/**'
+      - 'phase3_final_output/**'
+      - 'phase5_automation/**'
+      - 'phase4_frontend/src/**'
+      - '.github/workflows/weekly_scrape.yml'
+      - 'integration_check.py'
+      - '.github/workflows/test_apish.yml'
+permissions:
+  contents: read
+concurrency:
+  group: apish-isolated-validation
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: python integration_check.py
+      - run: python -m unittest discover -s phase1_scraping -p 'test_listings.py' -v
+      - run: python -m compileall -q phase1_scraping phase2_analysis phase3_final_output phase5_automation
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: phase4_frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: phase4_frontend
+      - run: npx tsc --noEmit
+        working-directory: phase4_frontend
+  live:
+    if: github.event_name == 'workflow_dispatch' && inputs.live && github.ref == 'refs/heads/test/structured-flipkart-listings'
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4 playwright
+      - name: Execute bounded live daily and weekly tests without publishing
+        env:
+          APISH_KEY: ${{ secrets.APISH_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$APISH_KEY" ]; then
+            echo "::error::Live test blocked: APISH_KEY is not configured"
+            exit 1
+          fi
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Live test blocked: GEMINI_API_KEY is not configured"
+            exit 1
+          fi
+          # No production writes, MongoDB credentials, or data artifacts.
+          rm -rf output
+          python phase1_scraping/run_light_scrape.py
+          python phase1_scraping/run_deals_scrape.py
+          python - <<'PY'
+          import json
+          from collections import Counter
+          for path, expected in [('fresh_finds.json',40),('products.json',80)]:
+              d=json.load(open('output/'+path))
+              rows=d['products']
+              assert len(rows)==expected, (path,len(rows))
+              assert all(n==10 for n in Counter(p['category'] for p in rows).values())
+              assert all(p['listing_source']=='api.sh' for p in rows)
+              verified=sum((p.get('quick_analysis') or {}).get('analysis_basis')=='customer_reviews' for p in rows)
+              print(path, 'total:',len(rows),'review-backed AI:',verified)
+              assert verified>0,'No live review-backed AI analyses'
+          PY

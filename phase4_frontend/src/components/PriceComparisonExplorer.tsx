@@ -49,6 +49,7 @@ export default function PriceComparisonExplorer({ products }: { products: Opport
     Displayed_MRP_INR: p.original_price,
     Displayed_MRP_Discount_Pct: p.discount_percent,
     Six_Week_Low_INR: p.lowest_price_6w,
+    Forecast_7d: p.price_prediction?.method === 'observed_momentum_v1' ? p.price_prediction.estimated_drop_pct : 'Insufficient verified history',
   }))
 
   return (
@@ -84,7 +85,7 @@ export default function PriceComparisonExplorer({ products }: { products: Opport
           <p className="leading-relaxed text-foreground/90">
             <span className="font-semibold text-primary">PM &amp; BA Methodology Note:</span> Flipkart&apos;s displayed{' '}
             <span className="font-medium">MRP Discount %</span> reflects the gap against static sticker MRP, whereas{' '}
-            <span className="font-medium">Observed Reduction (Pehle vs. Aaj)</span> measures actual week-over-week selling price movement. Category teams use observed price drops to detect competitor promotions or inventory clearance.
+            <span className="font-medium">Observed Reduction (Pehle vs. Aaj)</span> measures actual week-over-week selling price movement. Category teams use observed price drops to detect competitor promotions or inventory clearance. The next-week signal uses at least three observed weekly prices for the same SKU; it is experimental, not a calibrated prediction.
           </p>
         </div>
 
@@ -140,6 +141,7 @@ export default function PriceComparisonExplorer({ products }: { products: Opport
                 <th className="px-3 py-2.5 text-right font-medium">Observed Change</th>
                 <th className="px-3 py-2.5 text-right font-medium">MRP Badge</th>
                 <th className="px-4 py-2.5 text-right font-medium">First Observed</th>
+                <th className="px-3 py-2.5 text-right font-medium">Next-week signal</th>
               </tr>
             </thead>
             <tbody className="divide-y">
@@ -200,6 +202,13 @@ export default function PriceComparisonExplorer({ products }: { products: Opport
                         <Calendar className="h-3 w-3" />
                         {p.firstObservedDropDate}
                       </span>
+                    </td>
+                    <td className="px-3 py-2.5 text-right text-xs text-muted-foreground">
+                      {p.price_prediction?.method === 'observed_momentum_v1'
+                        ? p.price_prediction.likely
+                          ? <span className="text-success">~{p.price_prediction.estimated_drop_pct} possible drop · low confidence</span>
+                          : 'No downward signal'
+                        : 'Awaiting 3 weekly observations'}
                     </td>
                   </tr>
                 )

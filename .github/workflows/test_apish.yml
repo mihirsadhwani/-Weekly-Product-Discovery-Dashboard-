@@ -13,6 +13,7 @@ on:
       - 'phase2_analysis/**'
       - 'phase3_final_output/**'
       - 'phase5_automation/**'
+      - 'phase4_frontend/src/**'
       - '.github/workflows/weekly_scrape.yml'
       - 'integration_check.py'
       - '.github/workflows/test_apish.yml'
@@ -34,6 +35,20 @@ jobs:
       - run: python integration_check.py
       - run: python -m unittest discover -s phase1_scraping -p 'test_listings.py' -v
       - run: python -m compileall -q phase1_scraping phase2_analysis phase3_final_output phase5_automation
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: phase4_frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: phase4_frontend
+      - run: npx tsc --noEmit
+        working-directory: phase4_frontend
   live:
     if: github.event_name == 'workflow_dispatch' && inputs.live && github.ref == 'refs/heads/test/structured-flipkart-listings'
     needs: offline

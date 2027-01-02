@@ -162,17 +162,18 @@ def _gemini_batch(batch: list[tuple[str, list[str]]]) -> list[dict] | None:
             text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
             data = json.loads(text)
             if isinstance(data, list):
-                if len(data) == len(batch):
-                    return [_clean_item(d) for d in data]
-                # Map by idx if the model dropped or merged one item
                 aligned = [_fallback() for _ in batch]
-                for pos, d in enumerate(data):
-                    if isinstance(d, dict):
-                        target_idx = d.get("idx", pos)
-                        if isinstance(target_idx, int) and 0 <= target_idx < len(batch):
-                            aligned[target_idx] = _clean_item(d)
-                        elif pos < len(batch):
-                            aligned[pos] = _clean_item(d)
+                seen = set()
+                for d in data:
+                    if not isinstance(d, dict):
+                        continue
+                    idx = d.get("idx")
+                    if type(idx) is int and 0 <= idx < len(batch):
+                        if idx in seen:
+                            aligned[idx] = _fallback()
+                        else:
+                            aligned[idx] = _clean_item(d)
+                        seen.add(idx)
                 return aligned
             logger.error("Gemini batch returned unexpected shape (%s items for %s)", len(data), len(batch))
             return None
@@ -259,7 +260,12 @@ def cached_review_analysis(p, cache):
     qa = cache.get(_pid(p))
     if not qa or qa.get("analysis_basis") != "customer_reviews":
         return None
-    if p.get("review_count") is None or p.get("review_count") != qa.get("review_count_at_analysis"):
+    current, sampled = p.get("review_count"), qa.get("review_count_at_analysis")
+    if type(current) is not int or type(sampled) is not int or current < sampled:
+        return None
+    growth = current - sampled
+    # Reuse dated review samples for mature products only after minor review growth.
+    if growth and (sampled < 20 or growth > max(1, int(sampled * 0.05))):
         return None
     try:
         age = datetime.now(timezone.utc) - datetime.fromisoformat(qa["review_analyzed_at"])
@@ -277,7 +283,7 @@ def analyze_products(products: list[dict], cache: dict[str, dict]) -> tuple[list
         reviews = p.pop("_reviews", [])
         cached = cached_review_analysis(p, cache)
         if cached:
-            results[i] = cached
+            results[i] = {**cached, "analysis_reused": True}
             hits += 1
         elif len(reviews) >= MIN_REVIEWS:
             pending.append((i, (p["name"], reviews)))
@@ -286,7 +292,7 @@ def analyze_products(products: list[dict], cache: dict[str, dict]) -> tuple[list
     fresh = quick_analysis_batch([item for _, item in pending])
     for (i, (_, reviews)), qa in zip(pending, fresh):
         if qa.get("quick_score", 0) > 0:
-            qa.update(analysis_basis="customer_reviews", review_sample_size=len(reviews),
+            qa.update(analysis_basis="customer_reviews", analysis_reused=False, review_sample_size=len(reviews),
                       review_count_at_analysis=products[i].get("review_count"),
                       review_analyzed_at=datetime.now(timezone.utc).isoformat())
         else:

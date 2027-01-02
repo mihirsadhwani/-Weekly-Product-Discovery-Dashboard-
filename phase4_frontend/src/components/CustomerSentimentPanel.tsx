@@ -30,29 +30,33 @@ const tooltipStyle = {
 export default function CustomerSentimentPanel({ products }: { products: Product[] }) {
   const highRated = products.filter(p => (p.rating ?? 0) >= 4.5).length
   const midRated = products.filter(p => (p.rating ?? 0) >= 4.0 && (p.rating ?? 0) < 4.5).length
-  const lowRated = products.filter(p => (p.rating ?? 0) < 4.0).length
+  const lowRated = products.filter(p => p.rating != null && p.rating < 4.0).length
+  const unknownRated = products.filter(p => p.rating == null).length
+  const reviewed = products.filter(p => p.quick_analysis?.analysis_basis === 'customer_reviews' && (p.analysis?.sentiment_score ?? 0) > 0)
 
   const ratingBrackets = [
     { tier: '4.5★ & Above', count: highRated, color: '#16a34a' },
     { tier: '4.0★ – 4.4★', count: midRated, color: '#2563eb' },
     { tier: 'Below 4.0★', count: lowRated, color: '#f59e0b' },
+    { tier: 'Unknown', count: unknownRated, color: '#94a3b8' },
   ]
 
-  const positiveCount = products.filter(p => (p.analysis?.sentiment_score ?? 0) >= 75).length
-  const neutralCount = products.filter(
+  const positiveCount = reviewed.filter(p => (p.analysis?.sentiment_score ?? 0) >= 75).length
+  const neutralCount = reviewed.filter(
     p => (p.analysis?.sentiment_score ?? 0) >= 58 && (p.analysis?.sentiment_score ?? 0) < 75
   ).length
-  const negativeCount = products.filter(p => (p.analysis?.sentiment_score ?? 0) < 58).length
+  const negativeCount = reviewed.filter(p => (p.analysis?.sentiment_score ?? 0) < 58).length
 
   const sentimentSplit = [
     { label: 'Positive (≥75)', count: positiveCount, color: '#16a34a' },
     { label: 'Neutral (58–74)', count: neutralCount, color: '#3b82f6' },
     { label: 'Caution (<58)', count: negativeCount, color: '#ef4444' },
+    { label: 'Not analysed', count: products.length - reviewed.length, color: '#94a3b8' },
   ]
 
   // Build recurring pain-point summary by category & price range
   const byCat = new Map<string, Product[]>()
-  for (const p of products) byCat.set(p.category, [...(byCat.get(p.category) ?? []), p])
+  for (const p of reviewed) byCat.set(p.category, [...(byCat.get(p.category) ?? []), p])
 
   const painPoints = Array.from(byCat.entries())
     .map(([category, items]) => {
@@ -60,9 +64,9 @@ export default function CustomerSentimentPanel({ products }: { products: Product
       const lowP = prices[0] ?? 0
       const highP = prices[Math.floor(prices.length * 0.75)] ?? lowP
       const topCon =
-        items.flatMap(i => i.analysis?.cons ?? []).find(Boolean) ?? 'Inconsistent build finish across batches'
+        items.flatMap(i => i.analysis?.cons ?? []).find(Boolean) ?? 'No recurring concern observed'
       const topPro =
-        items.flatMap(i => i.analysis?.pros ?? []).find(Boolean) ?? 'Strong value at discounted price'
+        items.flatMap(i => i.analysis?.pros ?? []).find(Boolean) ?? 'No recurring benefit observed'
       return {
         category,
         label: categoryMeta(category).label,
@@ -123,7 +127,7 @@ export default function CustomerSentimentPanel({ products }: { products: Product
             LLM Review Sentiment Classification
           </CardTitle>
           <CardDescription>
-            Gemini classification of sampled customer reviews (note: sampled reviews, not a census of all buyers).
+            Gemini classification of sampled customer reviews: {reviewed.length} of {products.length} products analysed. Unanalysed products are not classified as negative.
           </CardDescription>
         </CardHeader>
         <CardContent>

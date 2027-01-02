@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT_DIR / "phase3_final_output"))
 
 from quick_analyzer import analyze_products, load_cached_analyses  # noqa: E402
 from trend_analyzer import analyze_trends  # noqa: E402
+from price_forecast import forecast_price_drop  # noqa: E402
 
 
 def sanitize_product_pricing(p: dict) -> bool:
@@ -196,17 +197,7 @@ def compute_ba_metrics(products: list[dict]) -> list[dict]:
         p["vfm_score"] = vfm_score
         p["is_vfm"] = is_vfm
 
-        # Price drop prediction based on category price-band saturation & relative overpricing
-        same_cat = by_cat.get(cat, [])
-        saturation = sum(
-            1 for q in same_cat if q.get("price") and price and abs(q["price"] - price) / price <= 0.22
-        )
-        is_overpriced = price > stats["avg_price"] * 1.10 and quality < stats["avg_quality"] + 2
-        high_mrp_room = (p.get("discount_percent") or 0) < 25 and price > stats["median_price"]
-
-        pred_score = (1 if saturation >= 3 else 0) + (1 if saturation >= 5 else 0) + (1 if is_overpriced else 0) + (1 if high_mrp_room else 0)
-        # No calibrated prediction model or backtest exists.
-        p["price_prediction"] = None
+        p["price_prediction"] = forecast_price_drop(p)
 
     # 2. Peer Comparisons (top 2 closest price rivals in the same category)
     for p in products:

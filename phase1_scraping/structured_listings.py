@@ -58,9 +58,11 @@ def normalize(item, category, weekly):
         if price < WEEKLY_MIN_PRICE.get(category, 50) or discount > max_discount:
             return None
     rating, reviews = item.get('rating'), item.get('reviews_count')
+    ratings = item.get('ratings_count')
     return dict(name=name.strip(), category=category, sub_category=category, price=price,
                 original_price=mrp, discount_percent=discount,
                 rating=rating if number(rating, 1, 5) else None,
+                ratings_count=ratings if type(ratings) is int and ratings >= 0 else None,
                 review_count=reviews if type(reviews) is int and reviews >= 0 else None,
                 image_url=image, flipkart_url=url, _reviews=[], listing_source="api.sh",
                 scraped_at=datetime.now(timezone.utc).isoformat())

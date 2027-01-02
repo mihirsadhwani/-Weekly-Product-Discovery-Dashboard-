@@ -142,6 +142,41 @@ class Integration(unittest.TestCase):
         save_observations(OUT,{},[legacy],product_id)
         self.assertEqual(load_observations(OUT,product_id),{})
 
+    def test_review_cache_minor_growth(self):
+        from datetime import datetime, timezone
+        p={'product_id':'MATURE','review_count':100}
+        sample={'analysis_basis':'customer_reviews','quick_score':80,
+                'review_count_at_analysis':100,'review_analyzed_at':datetime.now(timezone.utc).isoformat()}
+        self.assertIsNotNone(qa.cached_review_analysis({**p,'review_count':105},{'MATURE':sample}))
+        self.assertIsNone(qa.cached_review_analysis({**p,'review_count':106},{'MATURE':sample}))
+        self.assertIsNone(qa.cached_review_analysis({**p,'review_count':99},{'MATURE':sample}))
+        result,hits,sent=qa.analyze_products([{**p,'review_count':103}],{'MATURE':sample})
+        self.assertEqual((hits,sent),(1,0))
+        self.assertTrue(result[0]['analysis_reused'])
+        self.assertEqual(result[0]['review_count_at_analysis'],100)
+
+    def test_price_prediction_evidence_gate_and_direction(self):
+        from price_forecast import forecast_price_drop
+        p={'data_provenance':'observed_listing_v1','price':810,'scraped_at':'2026-12-28T00:00:00Z',
+           'price_history':[{'week':'2026-12-14','price':1000},{'week':'2026-12-21','price':900},{'week':'2026-12-28','price':810}]}
+        pred=forecast_price_drop(p)
+        self.assertTrue(pred['likely'])
+        self.assertEqual(pred['estimated_drop_pct'],'10.0%')
+        self.assertFalse(pred['calibrated'])
+        for bad in [{'data_provenance':'legacy'},{'from_backup':True},{'price_history':p['price_history'][-2:]},
+                    {'price_history':[{'week':'2026-11-30','price':1000},*p['price_history'][1:]]},{'price':800}]:
+            self.assertIsNone(forecast_price_drop({**p,**bad}))
+        flat={**p,'price':1000,'price_history':[{'week':x['week'],'price':1000} for x in p['price_history']]}
+        self.assertFalse(forecast_price_drop(flat)['likely'])
+
+    def test_gemini_outputs_aligned_by_identity(self):
+        response=Mock(status_code=200)
+        response.json.return_value={'candidates':[{'content':{'parts':[{'text':json.dumps([
+            dict(idx=1,quick_score=90),dict(idx=0,quick_score=40)])}]}}]}
+        with patch('requests.post',return_value=response):
+            rows=qa._gemini_batch([('first',['one','two']),('second',['one','two'])])
+        self.assertEqual([r['quick_score'] for r in rows],[40,90])
+
     def test_credit_budget(self):
         from review_budget import Budget, DAILY_CAP, WEEKLY_CAP
         self.assertEqual(31*DAILY_CAP+5*WEEKLY_CAP,896)
